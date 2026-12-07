@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PixelLite Pro — Compresor Inteligente de Archivos &lt; 2MB</title>
-  <meta name="description" content="Reduce el peso de tus PDF, Word, Excel, ZIP e imágenes a menos de 2MB al instante. 100% privado en tu navegador.">
+  <title>PixelLite Pro — Compresor Inteligente de Archivos &lt; 1MB</title>
+  <meta name="description" content="Reduce el peso de tus PDF, Word, Excel, ZIP e imágenes hasta 1MB. 100% privado en tu dispositivo, tus archivos nunca salen de tu navegador.">
   <!-- Google tag (gtag.js) -->
   <script async src="https://googletagmanager.com"></script>
   <script>
@@ -13,6 +13,8 @@
     gtag('js', new Date());
     gtag('config', 'G-F960TVFLVC');
   </script>
+  <!-- SDK Oficial para Pagos con Cualquier Tarjeta dentro de tu misma web (Reemplaza 'sb' por tu Client ID de PayPal Business cuando lo actives) -->
+  <script src="https://paypal.com"></script>
   <style>
     :root {
       --bg: #090d16;
@@ -35,14 +37,14 @@
     .badge-pro { background: var(--accent); color: #000; font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 800; display: none; }
     .nav-actions { display: flex; gap: 15px; align-items: center; }
     select { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; cursor: pointer; }
-    .btn-nav-pro { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.2s; }
+    .btn-nav-pro { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; }
     .btn-nav-pro:hover { background: var(--primary); color: #fff; }
 
-    .hero { text-align: center; padding: 60px 0 40px; }
+    .hero { text-align: center; padding: 55px 0 35px; }
     .pill { display: inline-block; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; padding: 6px 16px; border-radius: 99px; font-size: 13px; font-weight: 600; margin-bottom: 20px; }
     h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; line-height: 1.15; margin-bottom: 18px; letter-spacing: -1px; }
     h1 span { background: linear-gradient(90deg, #60a5fa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .subtitle { color: var(--muted); font-size: 18px; max-width: 650px; margin: 0 auto 35px; }
+    .subtitle { color: var(--muted); font-size: 18px; max-width: 660px; margin: 0 auto 35px; }
 
     .app-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 30px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6); }
     .settings-bar { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
@@ -67,7 +69,7 @@
     .price { font-size: 42px; font-weight: 800; margin: 15px 0; }
     .price span { font-size: 15px; color: var(--muted); font-weight: 400; }
     .features { list-style: none; margin: 25px 0; display: flex; flex-direction: column; gap: 12px; color: #d1d5db; }
-    .btn-plan { display: block; width: 100%; text-align: center; padding: 14px; border-radius: 10px; font-weight: 700; text-decoration: none; transition: 0.2s; }
+    .btn-plan { display: block; width: 100%; text-align: center; padding: 14px; border-radius: 10px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: 0.2s; }
     .btn-free { background: #1f2937; color: #fff; }
     .btn-buy { background: var(--accent); color: #000; font-size: 16px; }
     .btn-buy:hover { opacity: 0.9; transform: translateY(-2px); }
@@ -90,16 +92,16 @@
           <option value="pt">🇧🇷 Português</option>
           <option value="fr">🇫🇷 Français</option>
         </select>
-        <a href="#precios" class="btn-nav-pro" data-i18n="navUpgrade">Obtener Pro</a>
+        <button type="button" onclick="openPaywall()" class="btn-nav-pro" data-i18n="navUpgrade">Obtener Pro</button>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="pill" data-i18n="heroPill">🔒 100% Privado • Procesamiento instantáneo sin subir tus archivos</div>
-      <h1 data-i18n="heroTitle">Reduce archivos pesados a <span>menos de 2 MB</span> en segundos</h1>
-      <p class="subtitle" data-i18n="heroDesc">Optimiza PDF, Word, Excel, ZIP e imágenes manteniendo su calidad intacta. Ideal para plataformas universitarias, trámites y correo.</p>
+      <div class="pill" data-i18n="heroPill">🔒 100% Privado • Nunca tocamos ni subimos tus archivos a ningún servidor</div>
+      <h1 data-i18n="heroTitle">Comprime tus archivos hasta <span>1 MB o menos</span> sin límites</h1>
+      <p class="subtitle" data-i18n="heroDesc">Descarga gratis todos los días. Optimiza PDF, Word, Excel, ZIP e imágenes directamente en tu dispositivo con privacidad total.</p>
 
       <div class="app-box">
         <div class="settings-bar">
@@ -130,7 +132,7 @@
 
         <div class="drop-area" id="dropZone">
           <button type="button" class="btn-upload" data-i18n="btnSelect">Seleccionar Archivos</button>
-          <p class="drop-hint" id="limitText" data-i18n="dropHint">o arrastra aquí tus PDF, Word (.docx), Excel (.xlsx), ZIP o fotos (Gratis: 2 archivos por lote)</p>
+          <p class="drop-hint" id="limitText" data-i18n="dropHint">o arrastra aquí tus PDF, Word (.docx), Excel (.xlsx), ZIP o fotos (Gratis: hasta 5 MB y 4 recompresiones)</p>
           <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.docx,.xlsx,.pdf,.zip" multiple style="display: none;">
         </div>
 
@@ -145,95 +147,12 @@
 
     <section class="pricing-section" id="precios">
       <h2 data-i18n="priceTitle">Planes simples y transparentes</h2>
-      <p style="color: var(--muted);" data-i18n="priceSub">Empieza gratis hoy mismo o desbloquea potencia ilimitada para todo tu semestre.</p>
+      <p style="color: var(--muted);" data-i18n="priceSub">Usa la herramienta gratis todos los días o desbloquea archivos pesados y recompresión ilimitada.</p>
 
       <div class="pricing-grid">
         <div class="plan-card">
           <h3 data-i18n="planFreeName">Plan Básico</h3>
-          <div class="price">$0 <span>/ gratis</span></div>
-          <p style="color: var(--muted); font-size: 14px;" data-i18n="planFreeDesc">Para tareas rápidas y archivos ocasionales.</p>
-          <ul class="features">
-            <li data-i18n="f1">✓ Hasta 2 archivos simultáneos</li>
-            <li data-i18n="f2">✓ Compresión de PDF, Word, Excel y ZIP</li>
-            <li data-i18n="f3">✓ Procesamiento privado en navegador</li>
-                 <li style="color: #6b7280;" data-i18n="f4">&#10005; Lotes masivos de hasta 100 archivos</li>
-          </ul>
-          <a href="#dropZone" class="btn-plan btn-free" data-i18n="btnStartFree">Usar Gratis Ahora</a>
-        </div>
 
-        <div class="plan-card popular">
-          <div class="popular-tag" data-i18n="tagPopular">MÁS ELEGIDO</div>
-          <h3 data-i18n="planProName">Pase Pro 4 Meses</h3>
-          <div class="price">$4.99 <span data-i18n="per4Months">/ 4 meses</span></div>
-          <p style="color: var(--muted); font-size: 14px;" data-i18n="planProDesc">Acceso total sin límites durante 120 días. Pago único, sin renovaciones sorpresa.</p>
-          <ul class="features">
-            <li data-i18n="p1">&#10003; <strong>Hasta 100 archivos</strong> al mismo tiempo</li>
-            <li data-i18n="p2">&#10003; Re-compresión extrema &lt; 2 MB sin límites</li>
-            <li data-i18n="p3">&#10003; Descarga masiva en un solo clic</li>
-            <li data-i18n="p4">&#10003; Soporte prioritario</li>
-          </ul>
-          <a href="https://gumroad.com" target="_blank" id="proBtn" class="btn-plan btn-buy" data-i18n="btnBuyPro">Desbloquear Pase de 4 Meses &rarr;</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>&copy; 2026 PixelLite Pro. <span data-i18n="rights">Todos los derechos reservados.</span></p>
-    </div>
-  </footer>
-
-  <script src="app.js?v=25"></script>
-</body>
-</html>
-            <li style="color: #6b7280;" data-i18n="f4">&#10005; Lotes masivos de hasta 100 archivos</li>
-          </ul>
-          <a href="#dropZone" class="btn-plan btn-free" data-i18n="btnStartFree">Usar Gratis Ahora</a>
-        </div>
-
-        <div class="plan-card popular">
-          <div class="popular-tag" data-i18n="tagPopular">MÁS ELEGIDO</div>
-          <h3 data-i18n="planProName">Pase Pro 4 Meses</h3>
-          <div class="price">$4.99 <span data-i18n="per4Months">/ 4 meses</span></div>
-          <p style="color: var(--muted); font-size: 14px;" data-i18n="planProDesc">Acceso total sin límites durante 120 días. Pago único, sin renovaciones sorpresa.</p>
-          <ul class="features">
-            <li data-i18n="p1">&#10003; <strong>Hasta 100 archivos</strong> al mismo tiempo</li>
-            <li data-i18n="p2">&#10003; Re-compresión extrema &lt; 2 MB sin límites</li>
-            <li data-i18n="p3">&#10003; Descarga masiva en un solo clic</li>
-            <li data-i18n="p4">&#10003; Soporte prioritario</li>
-          </ul>
-          <a href="https://gumroad.com" target="_blank" id="proBtn" class="btn-plan btn-buy" data-i18n="btnBuyPro">Pagar con Tarjeta ($4.99 / 4 Meses) &rarr;</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- VENTANA EMERGENTE DE BLOQUEO Y PAGO CON TARJETA (PAYWALL) -->
-  <div id="paywallModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:999; align-items:center; justify-content:center; padding:20px;">
-    <div style="background:#111827; border:2px solid #3b82f6; border-radius:20px; max-width:440px; width:100%; padding:32px; text-align:center; position:relative; box-shadow:0 25px 50px rgba(0,0,0,0.8);">
-      <button onclick="document.getElementById('paywallModal').style.display='none'" style="position:absolute; top:14px; right:18px; background:none; border:none; color:#9ca3af; font-size:24px; cursor:pointer;">&times;</button>
-      <div style="display:inline-block; background:rgba(59,130,246,0.15); color:#60a5fa; padding:4px 12px; border-radius:99px; font-size:12px; font-weight:700; margin-bottom:12px;">LÍMITE GRATUITO ALCANZADO</div>
-      <h3 style="font-size:24px; margin-bottom:10px;">Desbloquea Compresión Ilimitada</h3>
-      <p id="paywallReason" style="color:#9ca3af; font-size:14px; margin-bottom:20px;">El plan gratuito permite máximo 2 archivos o hasta 5 MB. Activa tu Pase Pro de 4 meses para procesar todo al instante.</p>
-      <div style="background:#090d16; border:1px solid #1f2937; border-radius:12px; padding:16px; margin-bottom:20px;">
-        <div style="font-size:32px; font-weight:800; color:#fff;">$4.99 <span style="font-size:14px; color:#9ca3af; font-weight:400;">USD / 4 meses</span></div>
-        <div style="font-size:12px; color:#34d399; margin-top:4px;">💳 Aceptamos Visa, Mastercard, Amex y PayPal</div>
-      </div>
-      <a href="https://gumroad.com" target="_blank" id="modalPayBtn" style="display:block; width:100%; background:#10b981; color:#000; padding:15px; border-radius:12px; font-weight:800; font-size:16px; text-decoration:none; margin-bottom:10px;">Pagar con Tarjeta Ahora &rarr;</a>
-      <button onclick="document.getElementById('paywallModal').style.display='none'" style="background:none; border:none; color:#9ca3af; font-size:13px; cursor:pointer; text-decoration:underline;">Continuar con límite gratuito (máx. 2 archivos)</button>
-    </div>
-  </div>
-
-  <footer>
-    <div class="container">
-      <p>&copy; 2026 PixelLite Pro. <span data-i18n="rights">Todos los derechos reservados.</span></p>
-    </div>
-  </footer>
-
-  <script src="app.js?v=30"></script>
-</body>
-</html>
 
   
 
