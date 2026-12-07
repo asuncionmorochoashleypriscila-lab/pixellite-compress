@@ -1,38 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelLite Pro — Compresor Inteligente de Archivos &lt; 2MB</title>
+  <meta name="description" content="Reduce el peso de tus PDF, Word, Excel, ZIP e imágenes a menos de 2MB al instante. 100% privado en tu navegador.">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://googletagmanager.com"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-F960TVFLVC');
+  </script>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --border: #1f2937;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1050px; margin: 0 auto; padding: 0 20px; }
+    
+    header { border-bottom: 1px solid var(--border); padding: 18px 0; background: rgba(9, 13, 22, 0.95); position: sticky; top: 0; z-index: 50; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+    .brand span { color: var(--primary); }
+    .badge-pro { background: var(--accent); color: #000; font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 800; display: none; }
+    .nav-actions { display: flex; gap: 15px; align-items: center; }
+    select { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+    .btn-nav-pro { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.2s; }
+    .btn-nav-pro:hover { background: var(--primary); color: #fff; }
+
+    .hero { text-align: center; padding: 60px 0 40px; }
+    .pill { display: inline-block; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; padding: 6px 16px; border-radius: 99px; font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+    h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; line-height: 1.15; margin-bottom: 18px; letter-spacing: -1px; }
+    h1 span { background: linear-gradient(90deg, #60a5fa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { color: var(--muted); font-size: 18px; max-width: 650px; margin: 0 auto 35px; }
+
+    .app-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 30px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6); }
+    .settings-bar { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .setting-item { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+    .setting-item label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    
+    .drop-area { border: 2px dashed #374151; border-radius: 16px; padding: 50px 20px; text-align: center; cursor: pointer; transition: 0.25s; background: rgba(255,255,255,0.01); user-select: none; }
+    .drop-area:hover { border-color: var(--primary); background: rgba(59, 130, 246, 0.05); }
+    .btn-upload { background: var(--primary); color: #fff; border: none; padding: 16px 36px; font-size: 17px; font-weight: 700; border-radius: 12px; cursor: pointer; box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.5); transition: 0.2s; margin-bottom: 12px; }
+    .btn-upload:hover { background: var(--primary-hover); transform: translateY(-2px); }
+    .drop-hint { color: var(--muted); font-size: 14px; }
+
+    .results-list { margin-top: 25px; display: flex; flex-direction: column; gap: 12px; }
+    .zip-all-bar { display: none; justify-content: space-between; align-items: center; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 14px 20px; border-radius: 12px; margin-top: 20px; }
+
+    .pricing-section { padding: 80px 0; text-align: center; }
+    .pricing-section h2 { font-size: 34px; margin-bottom: 12px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 40px; text-align: left; }
+    .plan-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 35px; position: relative; }
+    .plan-card.popular { border: 2px solid var(--primary); box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.3); }
+    .popular-tag { position: absolute; top: -14px; right: 24px; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 99px; }
+    .price { font-size: 42px; font-weight: 800; margin: 15px 0; }
+    .price span { font-size: 15px; color: var(--muted); font-weight: 400; }
+    .features { list-style: none; margin: 25px 0; display: flex; flex-direction: column; gap: 12px; color: #d1d5db; }
+    .btn-plan { display: block; width: 100%; text-align: center; padding: 14px; border-radius: 10px; font-weight: 700; text-decoration: none; transition: 0.2s; }
+    .btn-free { background: #1f2937; color: #fff; }
+    .btn-buy { background: var(--accent); color: #000; font-size: 16px; }
+    .btn-buy:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand" id="secretLogo">
+        ⚡ PixelLite <span>Pro</span>
+        <span class="badge-pro" id="proBadge">VIP ACTIVO</span>
+      </div>
+      <div class="nav-actions">
+        <select id="languageSelector" aria-label="Idioma">
+          <option value="es" selected>🇪🇸 Español</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="pt">🇧🇷 Português</option>
+          <option value="fr">🇫🇷 Français</option>
+        </select>
+        <a href="#precios" class="btn-nav-pro" data-i18n="navUpgrade">Obtener Pro</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill" data-i18n="heroPill">🔒 100% Privado • Procesamiento instantáneo sin subir tus archivos</div>
+      <h1 data-i18n="heroTitle">Reduce archivos pesados a <span>menos de 2 MB</span> en segundos</h1>
+      <p class="subtitle" data-i18n="heroDesc">Optimiza PDF, Word, Excel, ZIP e imágenes manteniendo su calidad intacta. Ideal para plataformas universitarias, trámites y correo.</p>
+
+      <div class="app-box">
+        <div class="settings-bar">
+          <div class="setting-item">
+            <label data-i18n="lblLevel">Potencia de Reducción</label>
+            <select id="qualityRange">
+              <option value="35" selected data-i18n="optExtreme">Extrema (&lt; 2 MB Garantizado)</option>
+              <option value="55" data-i18n="optBalanced">Equilibrada (Recomendado)</option>
+              <option value="80" data-i18n="optHigh">Alta Calidad (Ligero)</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label data-i18n="lblRes">Resolución Máxima</label>
+            <select id="maxWidthSelect">
+              <option value="600" selected>600px (Ultra Ligero)</option>
+              <option value="900">900px (Estándar Web)</option>
+              <option value="1400">1400px (Alta Definición)</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label data-i18n="lblFormat">Formato Imagen</label>
+            <select id="formatSelect">
+              <option value="image/jpeg">JPG (Universal)</option>
+              <option value="image/webp">WebP (Más liviano)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="drop-area" id="dropZone">
+          <button type="button" class="btn-upload" data-i18n="btnSelect">Seleccionar Archivos</button>
+          <p class="drop-hint" id="limitText" data-i18n="dropHint">o arrastra aquí tus PDF, Word (.docx), Excel (.xlsx), ZIP o fotos (Gratis: 2 archivos por lote)</p>
+          <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.docx,.xlsx,.pdf,.zip" multiple style="display: none;">
+        </div>
+
+        <div class="zip-all-bar" id="zipBar">
+          <span id="zipSummary" style="font-weight: 600;">¡Archivos optimizados!</span>
+          <button id="downloadAllZipBtn" class="btn-upload" style="padding: 10px 20px; font-size: 14px; margin: 0;" data-i18n="btnZipAll">Descargar Todo (.ZIP)</button>
+        </div>
+
+        <div class="results-list" id="resultsContainer"></div>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="precios">
+      <h2 data-i18n="priceTitle">Planes simples y transparentes</h2>
+      <p style="color: var(--muted);" data-i18n="priceSub">Empieza gratis hoy mismo o desbloquea potencia ilimitada para todo tu semestre.</p>
+
+      <div class="pricing-grid">
+        <div class="plan-card">
+          <h3 data-i18n="planFreeName">Plan Básico</h3>
+          <div class="price">$0 <span>/ gratis</span></div>
+          <p style="color: var(--muted); font-size: 14px;" data-i18n="planFreeDesc">Para tareas rápidas y archivos ocasionales.</p>
           <ul class="features">
             <li data-i18n="f1">✓ Hasta 2 archivos simultáneos</li>
             <li data-i18n="f2">✓ Compresión de PDF, Word, Excel y ZIP</li>
             <li data-i18n="f3">✓ Procesamiento privado en navegador</li>
-            <li style="color: #6b7280;" data-i18n="f4">✕ Lotes masivos de hasta 100 archivos</li>
-          </ul>
-          <a href="#dropZone" class="btn-plan btn-free" data-i18n="btnStartFree">Usar Gratis Ahora</a>
-        </div>
-
-        <div class="plan-card popular">
-          <div class="popular-tag" data-i18n="tagPopular">MÁS ELEGIDO</div>
-          <h3 data-i18n="planProName">Pase Pro 4 Meses</h3>
-          <div class="price">$4.99 <span data-i18n="per4Months">/ 4 meses</span></div>
-          <p style="color: var(--muted); font-size: 14px;" data-i18n="planProDesc">Acceso total sin límites durante 120 días. Pago único, sin renovaciones sorpresa.</p>
-          <ul class="features">
-            <li data-i18n="p1">✓ <strong>Hasta 100 archivos</strong> al mismo tiempo</li>
-            <li data-i18n="p2">✓ Re-compresión extrema &lt; 2 MB sin límites</li>
-            <li data-i18n="p3">✓ Descarga masiva en un solo clic</li>
-            <li data-i18n="p4">✓ Soporte prioritario</li>
-          </ul>
-          <a href="https://gumroad.com" target="_blank" id="proBtn" class="btn-plan btn-buy" data-i18n="btnBuyPro">Desbloquear Pase de 4 Meses →</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>&copy; 2026 PixelLite Pro. <span data-i18n="rights">Todos los derechos reservados.</span></p>
-    </div>
-  </footer>
-
-  <script src="app.js?v=15"></script>
-</body>
-</html>
 
 
 
