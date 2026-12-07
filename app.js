@@ -49,6 +49,42 @@ const translations = {
     proBtn: "Desbloquear Acceso Pro ($4.99 / De por vida)",
     privacyLink: "Política de Privacidad",
     termsLink: "Términos de Servicio"
+  },
+  pt: {
+    adLabel: "Espaço Publicitário - Pronto para o Google AdSense",
+    badgeTop: "Feito para Limites Estritos de Upload de 2MB e 5MB",
+    heroTitle: "Compressor Inteligente de Imagens, Word, Excel, PDF e ZIP",
+    heroDesc: "Ferramentas ZIP comuns quase não reduzem arquivos pesados. O PixelLite comprime imagens dentro de .DOCX, .XLSX, .PDF e .ZIP no seu navegador.",
+    qualityLabel: "Força de Compressão:",
+    resLabel: "Resolução Máxima:",
+    resOrig: "Tamanho Original",
+    formatLabel: "Formato de Saída:",
+    dropTitle: "Arraste ou Clique Aqui para Selecionar Imagens, Word, Excel, PDF ou .ZIP",
+    dropSub: "Selecione até <strong>5 arquivos grátis</strong> — reduz mídia interna e otimiza documentos automaticamente",
+    downloadZipBtn: "Baixar Tudo em um Único .ZIP",
+    proTitle: "Precisa de Compressão em Lote Ilimitada de 100MB+?",
+    proDesc: "Processe mais de 50 arquivos simultaneamente e remova todos os limites para sempre.",
+    proBtn: "Desbloquear Acesso Pro ($4.99 / Vitalício)",
+    privacyLink: "Política de Privacidade",
+    termsLink: "Termos de Serviço"
+  },
+  fr: {
+    adLabel: "Espace Publicitaire - Prêt pour Google AdSense",
+    badgeTop: "Conçu pour les Limites Strictes d'Envoi de 2 Mo et 5 Mo",
+    heroTitle: "Compresseur Intelligent d'Images, Word, Excel, PDF et ZIP",
+    heroDesc: "Les outils ZIP classiques réduisent à peine les fichiers lourds. PixelLite compresse les images dans les fichiers .DOCX, .XLSX, .PDF et .ZIP dans votre navigateur.",
+    qualityLabel: "Force de Compression :",
+    resLabel: "Résolution Max :",
+    resOrig: "Taille Originale",
+    formatLabel: "Format de Sortie :",
+    dropTitle: "Glissez-Déposez ou Cliquez Ici pour Sélectionner Images, Word, Excel, PDF ou .ZIP",
+    dropSub: "Sélectionnez jusqu'à <strong>5 fichiers gratuits</strong> — compresse les médias internes et optimise vos documents",
+    downloadZipBtn: "Tout Télécharger en un Seul .ZIP",
+    proTitle: "Besoin d'une Compression par Lot Illimitée de 100 Mo+ ?",
+    proDesc: "Traitez plus de 50 fichiers simultanément et supprimez toutes les limites à vie.",
+    proBtn: "Débloquer l'Accès Pro (4,99 $ / À vie)",
+    privacyLink: "Politique de Confidentialité",
+    termsLink: "Conditions d'Utilisation"
   }
 };
 
@@ -64,30 +100,43 @@ if (languageSelector) {
   languageSelector.addEventListener('change', (e) => applyLanguage(e.target.value));
 }
 
-qualityRange.addEventListener('input', () => {
-  qualityValue.textContent = qualityRange.value + '%';
-});
+if (qualityRange && qualityValue) {
+  qualityRange.addEventListener('input', () => {
+    qualityValue.textContent = qualityRange.value + '%';
+  });
+}
 
-dropZone.addEventListener('click', () => fileInput.click());
+if (dropZone && fileInput) {
+  dropZone.addEventListener('click', (e) => {
+    if (e.target !== fileInput) {
+      fileInput.click();
+    }
+  });
 
-dropZone.addEventListener('dragover', (e) => {
-  e.preventDefault();
-  dropZone.style.background = 'rgba(56, 189, 248, 0.25)';
-});
+  fileInput.addEventListener('click', (e) => {
+    e.stopPropagation();
+  });
 
-dropZone.addEventListener('dragleave', () => {
-  dropZone.style.background = 'rgba(56, 189, 248, 0.06)';
-});
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.style.background = 'rgba(56, 189, 248, 0.25)';
+  });
 
-dropZone.addEventListener('drop', (e) => {
-  e.preventDefault();
-  dropZone.style.background = 'rgba(56, 189, 248, 0.06)';
-  handleIncomingFiles(Array.from(e.dataTransfer.files));
-});
+  dropZone.addEventListener('dragleave', () => {
+    dropZone.style.background = 'rgba(56, 189, 248, 0.06)';
+  });
 
-fileInput.addEventListener('change', (e) => {
-  handleIncomingFiles(Array.from(e.target.files));
-});
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.style.background = 'rgba(56, 189, 248, 0.06)';
+    handleIncomingFiles(Array.from(e.dataTransfer.files));
+  });
+
+  fileInput.addEventListener('change', (e) => {
+    handleIncomingFiles(Array.from(e.target.files));
+    fileInput.value = '';
+  });
+}
 
 function handleIncomingFiles(files) {
   if (!files.length) return;
@@ -108,21 +157,24 @@ if (proBtn) {
   });
 }
 
-downloadAllZipBtn.addEventListener('click', async () => {
-  if (!processedBlobs.length || typeof JSZip === 'undefined') return;
-  const zip = new JSZip();
-  processedBlobs.forEach((item) => {
-    zip.file(item.filename, item.blob);
+if (downloadAllZipBtn) {
+  downloadAllZipBtn.addEventListener('click', async () => {
+    if (!processedBlobs.length || typeof JSZip === 'undefined') return;
+    const zip = new JSZip();
+    processedBlobs.forEach((item) => {
+      zip.file(item.filename, item.blob);
+    });
+    const content = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 9 } });
+    const url = URL.createObjectURL(content);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'PixelLite-Optimized-' + formatBytes(content.size).replace(/\s/g, '') + '.zip';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   });
-  const content = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 9 } });
-  const url = URL.createObjectURL(content);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'PixelLite-Optimized-' + formatBytes(content.size).replace(/\s/g, '') + '.zip';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-});
+}
+
 function formatBytes(bytes) {
   if (bytes === 0) return '0 Bytes';
   const k = 1024;
@@ -131,7 +183,6 @@ function formatBytes(bytes) {
   return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
 }
 
-// Función auxiliar para comprimir cualquier imagen (suelta o dentro de Word/Excel/ZIP)
 function compressImageBlob(blob, quality, maxWidth, outputFormat) {
   return new Promise((resolve) => {
     const img = new Image();
@@ -141,7 +192,7 @@ function compressImageBlob(blob, quality, maxWidth, outputFormat) {
       let width = img.width;
       let height = img.height;
 
-      if (maxWidth && width > maxWidth) {
+      if (maxWidth > 0 && width > maxWidth) {
         height = Math.round((height * maxWidth) / width);
         width = maxWidth;
       }
@@ -166,7 +217,6 @@ function compressImageBlob(blob, quality, maxWidth, outputFormat) {
   });
 }
 
-// Crea el botón de descarga seguro para cada archivo procesado
 function createDownloadButton(url, filename, label) {
   const btn = document.createElement('a');
   btn.href = url;
@@ -185,7 +235,7 @@ function createDownloadButton(url, filename, label) {
 }
 
 function updateZipBar() {
-  if (processedBlobs.length > 0) {
+  if (processedBlobs.length > 0 && zipBar && zipSummary) {
     zipBar.style.display = 'flex';
     zipSummary.textContent = processedBlobs.length + ' archivo(s) optimizado(s) listo(s)';
   }
@@ -194,10 +244,10 @@ function updateZipBar() {
 async function processFiles(files) {
   resultsContainer.innerHTML = '';
   processedBlobs = [];
-  zipBar.style.display = 'none';
+  if (zipBar) zipBar.style.display = 'none';
 
   const quality = parseInt(qualityRange.value, 10) / 100;
-  const maxWidth = maxWidthSelect.value === 'original' ? null : parseInt(maxWidthSelect.value, 10);
+  const maxWidth = parseInt(maxWidthSelect.value, 10) || 0;
   const selectedFormat = formatSelect.value;
 
   for (const file of files) {
@@ -220,9 +270,8 @@ async function processFiles(files) {
 
       // 1. IMÁGENES SUELTAS
       if (file.type.startsWith('image/')) {
-        const mime = selectedFormat === 'webp' ? 'image/webp' : 'image/jpeg';
-        const ext = selectedFormat === 'webp' ? '.webp' : '.jpg';
-        finalBlob = await compressImageBlob(file, quality, maxWidth, mime);
+        const ext = selectedFormat === 'image/webp' ? '.webp' : selectedFormat === 'image/png' ? '.png' : '.jpg';
+        finalBlob = await compressImageBlob(file, quality, maxWidth, selectedFormat);
         finalName = file.name.replace(/\.[^/.]+$/, '') + '_compressed' + ext;
       }
       // 2. WORD (.docx), EXCEL (.xlsx) O ZIP (.zip)
@@ -272,7 +321,7 @@ async function processFiles(files) {
 
     } catch (err) {
       console.error(err);
-      titleEl.textContent = `Error al procesar ${file.name}. Verifica que el archivo no esté protegido con contraseña.`;
+      titleEl.textContent = `Error al procesar ${file.name}. Verifica que no tenga contraseña.`;
     }
   }
 }
