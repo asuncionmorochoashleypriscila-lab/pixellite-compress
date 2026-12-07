@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelLite Compress - Ultra Image, Word, Excel, PDF &amp; ZIP Optimizer</title>
+  <meta name="description" content="Shrink heavy images, Word (.docx), Excel (.xlsx), PDF, and ZIP files under 2MB for strict upload limits. 100% browser-based, private, and free.">
+  <link rel="stylesheet" href="style.css">
   <!-- Google tag (gtag.js) -->
   <script async src="https://googletagmanager.com"></script>
   <script>
@@ -9,13 +14,10 @@
     gtag('js', new Date());
     gtag('config', 'G-F960TVFLVC');
   </script>
-
-    <meta name="description" content="Shrink heavy images, Word (.docx), Excel (.xlsx), PDF, and ZIP files under 2MB for strict upload limits. 100% browser-based, private, and free.">
-  <link rel="stylesheet" href="style.css">
+  <!-- Librerías completas para Word, Excel, ZIP y PDF -->
   <script src="https://cloudflare.com"></script>
   <script src="https://unpkg.com"></script>
 </head>
-
 <body>
 
   <header class="navbar">
@@ -39,8 +41,8 @@
   <main class="container main-section">
     <section class="hero">
       <div class="badge-top" data-i18n="badgeTop">Built for Strict 2MB &amp; 5MB Portal Upload Limits</div>
-      <h1 data-i18n="heroTitle">Smart Image, Word &amp; ZIP File Shrinker</h1>
-      <p data-i18n="heroDesc">Standard ZIP tools barely shrink heavy files. PixelLite deeply compresses images inside .DOCX and .ZIP files—or splits oversized files into &lt;2MB parts right in your browser.</p>
+      <h1 data-i18n="heroTitle">Smart Image, Word, Excel, PDF &amp; ZIP Shrinker</h1>
+      <p data-i18n="heroDesc">Standard ZIP tools barely shrink heavy files. PixelLite deeply compresses images inside .DOCX, .XLSX, .PDF and .ZIP files right in your browser.</p>
     </section>
 
     <section class="compressor-box">
@@ -70,13 +72,13 @@
         </div>
       </div>
 
-      <div class="drop-zone" id="dropZone">
-        <h3 data-i18n="dropTitle">Drag &amp; Drop or Click Here to Select Images, Word (.DOCX) or .ZIP Files</h3>
-        <p data-i18n="dropSub">Select up to <strong>5 free files</strong> — shrinks internal media or splits large files into &lt;2MB parts</p>
-        <input type="file" id="fileInput" multiple>
+      <div class="drop-zone" id="dropZone" style="cursor: pointer;">
+        <h3 data-i18n="dropTitle">Drag &amp; Drop or Click Here to Select Images, Word, Excel, PDF or .ZIP</h3>
+        <p data-i18n="dropSub">Select up to <strong>5 free files</strong> — shrinks internal media and optimizes documents automatically</p>
+        <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.docx,.xlsx,.pdf,.zip" multiple style="display: none;">
       </div>
 
-      <div class="zip-bar" id="zipBar">
+      <div class="zip-bar" id="zipBar" style="display: none;">
         <span id="zipSummary">All files ready!</span>
         <button id="downloadAllZipBtn" class="btn-zip" data-i18n="downloadZipBtn">Download All as Single .ZIP</button>
       </div>
@@ -124,6 +126,7 @@
   <script src="app.js"></script>
 </body>
 </html>
+
 
 
 
