@@ -12,6 +12,12 @@ const languageSelector = document.getElementById('languageSelector');
 
 let processedBlobs = [];
 
+if (typeof JSZip === 'undefined') {
+  const s = document.createElement('script');
+  s.src = 'https://jsdelivr.net';
+  document.head.appendChild(s);
+}
+
 const translations = {
   en: {
     adLabel: "Advertisement Space - Ready for Google AdSense",
@@ -48,42 +54,6 @@ const translations = {
     proBtn: "Desbloquear Acceso Pro ($4.99 / De por vida)",
     privacyLink: "Política de Privacidad",
     termsLink: "Términos de Servicio"
-  },
-  pt: {
-    adLabel: "Espaço Publicitário - Pronto para o Google AdSense",
-    badgeTop: "Feito para Limites Estritos de Upload de 2MB e 5MB",
-    heroTitle: "Compressor Inteligente de Imagens, Word, Excel, PDF e ZIP",
-    heroDesc: "Ferramentas ZIP comuns quase não reduzem arquivos pesados. O PixelLite comprime imagens dentro de .DOCX, .XLSX, .PDF e .ZIP ou divide arquivos grandes em partes <2MB no seu navegador.",
-    qualityLabel: "Força de Compressão:",
-    resLabel: "Resolução Máxima:",
-    resOrig: "Tamanho Original",
-    formatLabel: "Formato de Saída:",
-    dropTitle: "Arraste ou Clique Aqui para Selecionar Imagens, Word, Excel, PDF ou .ZIP",
-    dropSub: "Selecione até <strong>5 arquivos grátis</strong> — reduz mídia interna ou divide arquivos em partes <2MB",
-    downloadZipBtn: "Baixar Tudo em um Único .ZIP",
-    proTitle: "Precisa de Compressão em Lote Ilimitada de 100MB+?",
-    proDesc: "Processe mais de 50 arquivos simultaneamente e remova todos os limites para sempre.",
-    proBtn: "Desbloquear Acesso Pro ($4.99 / Vitalício)",
-    privacyLink: "Política de Privacidade",
-    termsLink: "Termos de Serviço"
-  },
-  fr: {
-    adLabel: "Espace Publicitaire - Prêt pour Google AdSense",
-    badgeTop: "Conçu pour les Limites Strictes d'Envoi de 2 Mo et 5 Mo",
-    heroTitle: "Compresseur Intelligent d'Images, Word, Excel, PDF et ZIP",
-    heroDesc: "Les outils ZIP classiques réduisent à peine les fichiers lourds. PixelLite compresse les images dans les fichiers .DOCX, .XLSX, .PDF et .ZIP ou divise les gros fichiers en parties <2 Mo dans votre navigateur.",
-    qualityLabel: "Force de Compression :",
-    resLabel: "Résolution Max :",
-    resOrig: "Taille Originale",
-    formatLabel: "Format de Sortie :",
-    dropTitle: "Glissez-Déposez ou Cliquez Ici pour Sélectionner Images, Word, Excel, PDF ou .ZIP",
-    dropSub: "Sélectionnez jusqu'à <strong>5 fichiers gratuits</strong> — compresse les médias internes ou divise en parties <2 Mo",
-    downloadZipBtn: "Tout Télécharger en un Seul .ZIP",
-    proTitle: "Besoin d'une Compression par Lot Illimitée de 100 Mo+ ?",
-    proDesc: "Traitez plus de 50 fichiers simultanément et supprimez toutes les limites à vie.",
-    proBtn: "Débloquer l'Accès Pro (4,99 $ / À vie)",
-    privacyLink: "Politique de Confidentialité",
-    termsLink: "Conditions d'Utilisation"
   }
 };
 
@@ -250,7 +220,7 @@ async function processFiles(files) {
           const lowerKey = key.toLowerCase();
           if (/\.(jpe?g|png|webp)$/i.test(lowerKey)) {
             const imgBlob = await zip.files[key].async('blob');
-            const compressedImg = await compressImageBlob(imgBlob, quality, maxWidth || 1200, 'image/jpeg');
+            const compressedImg = await compressImageBlob(imgBlob, quality, maxWidth || 1024, 'image/jpeg');
             zip.file(key, compressedImg);
           } else if (lowerKey.endsWith('.docx') || lowerKey.endsWith('.xlsx')) {
             const innerBytes = await zip.files[key].async('arraybuffer');
@@ -258,7 +228,7 @@ async function processFiles(files) {
             for (const innerKey of Object.keys(innerZip.files)) {
               if (!innerZip.files[innerKey].dir && /\.(jpe?g|png|webp)$/i.test(innerKey)) {
                 const innerImg = await innerZip.files[innerKey].async('blob');
-                const smallInnerImg = await compressImageBlob(innerImg, quality, maxWidth || 1200, 'image/jpeg');
+                const smallInnerImg = await compressImageBlob(innerImg, quality, maxWidth || 1024, 'image/jpeg');
                 innerZip.file(innerKey, smallInnerImg);
               }
             }
@@ -267,12 +237,6 @@ async function processFiles(files) {
           }
         }
         finalBlob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 9 } });
-        finalName = 'comprimido_' + file.name;
-      } else if (lowerName.endsWith('.pdf') && typeof PDFLib !== 'undefined') {
-        const arrayBuffer = await file.arrayBuffer();
-        const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer);
-        const compressedBytes = await pdfDoc.save({ useObjectStreams: true });
-        finalBlob = new Blob([compressedBytes], { type: 'application/pdf' });
         finalName = 'comprimido_' + file.name;
       } else if (typeof JSZip !== 'undefined') {
         const zip = new JSZip();
@@ -307,7 +271,7 @@ async function processFiles(files) {
       }
     } catch (err) {
       console.error(err);
-      titleEl.textContent = `Error al procesar ${file.name}. Verifica que no tenga contraseña.`;
+      titleEl.textContent = `Error al procesar ${file.name}.`;
     }
   }
 }
@@ -321,6 +285,7 @@ function closeModal(id) {
   const el = document.getElementById(id);
   if (el) el.style.display = 'none';
 }
+
 
 
 
