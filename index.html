@@ -56,7 +56,135 @@
     footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--muted); font-size: 14px; }
   </style>
 </head>
+<body>
 
+  <header>
+    <div class="container nav">
+      <div class="brand" id="secretLogo">
+        ⚡ PixelLite <span>Pro</span>
+        <span class="badge-pro" id="proBadge">VIP ACTIVO</span>
+      </div>
+      <div class="nav-actions">
+        <select id="languageSelector" aria-label="Idioma">
+          <option value="es" selected>🇪🇸 Español</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="pt">🇧🇷 Português</option>
+          <option value="fr">🇫🇷 Français</option>
+        </select>
+        <button type="button" onclick="openPaywall()" class="btn-nav-pro" data-i18n="navUpgrade">Obtener Pro</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill" data-i18n="heroPill">🔒 100% Privado • Nunca tocamos ni subimos tus archivos a ningún servidor</div>
+      <h1 data-i18n="heroTitle">Comprime tus archivos hasta <span>1 MB o menos</span> sin límites</h1>
+      <p class="subtitle" data-i18n="heroDesc">Descarga gratis todos los días. Optimiza PDF, Word, Excel, ZIP e imágenes directamente en tu dispositivo con privacidad total.</p>
+
+      <div class="app-box">
+        <div class="settings-bar">
+          <div class="setting-item">
+            <label data-i18n="lblLevel">Potencia de Reducción</label>
+            <select id="qualityRange">
+              <option value="35" selected data-i18n="optExtreme">Extrema (&lt; 2 MB Garantizado)</option>
+              <option value="55" data-i18n="optBalanced">Equilibrada (Recomendado)</option>
+              <option value="80" data-i18n="optHigh">Alta Calidad (Ligero)</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label data-i18n="lblRes">Resolución Máxima</label>
+            <select id="maxWidthSelect">
+              <option value="600" selected>600px (Ultra Ligero)</option>
+              <option value="900">900px (Estándar Web)</option>
+              <option value="1400">1400px (Alta Definición)</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label data-i18n="lblFormat">Formato Imagen</label>
+            <select id="formatSelect">
+              <option value="image/jpeg">JPG (Universal)</option>
+              <option value="image/webp">WebP (Más liviano)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="drop-area" id="dropZone">
+          <button type="button" class="btn-upload" data-i18n="btnSelect">Seleccionar Archivos</button>
+          <p class="drop-hint" id="limitText" data-i18n="dropHint">o arrastra aquí tus PDF, Word (.docx), Excel (.xlsx), ZIP o fotos (Gratis: hasta 5 MB y 4 recompresiones)</p>
+          <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.docx,.xlsx,.pdf,.zip" multiple style="display: none;">
+        </div>
+
+        <div class="zip-all-bar" id="zipBar">
+          <span id="zipSummary" style="font-weight: 600;">¡Archivos optimizados!</span>
+          <button id="downloadAllZipBtn" class="btn-upload" style="padding: 10px 20px; font-size: 14px; margin: 0;" data-i18n="btnZipAll">Descargar Todo (.ZIP)</button>
+        </div>
+
+        <div class="results-list" id="resultsContainer"></div>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="precios">
+      <h2 data-i18n="priceTitle">Planes simples y transparentes</h2>
+      <p style="color: var(--muted);" data-i18n="priceSub">Usa la herramienta gratis todos los días o desbloquea archivos pesados y recompresión ilimitada.</p>
+
+      <div class="pricing-grid">
+        <div class="plan-card">
+          <h3 data-i18n="planFreeName">Plan Básico</h3>
+          <div class="price">$0 <span data-i18n="perFree">/ siempre gratis</span></div>
+          <p style="color: var(--muted); font-size: 14px;" data-i18n="planFreeDesc">Descargas ilimitadas todos los días para archivos ligeros.</p>
+          <ul class="features">
+            <li data-i18n="f1">&#10003; Descargas gratis todos los días</li>
+            <li data-i18n="f2">&#10003; Archivos de hasta 5 MB</li>
+            <li data-i18n="f3">&#10003; Hasta 4 recompresiones por archivo</li>
+            <li style="color: #6b7280;" data-i18n="f4">&#10005; Archivos pesados (+5 MB) y pasadas infinitas</li>
+          </ul>
+          <a href="#dropZone" class="btn-plan btn-free" data-i18n="btnStartFree">Usar Gratis Ahora</a>
+        </div>
+
+        <div class="plan-card popular">
+          <div class="popular-tag" data-i18n="tagPopular">MÁS ELEGIDO</div>
+          <h3 data-i18n="planProName">Pase Pro 4 Meses</h3>
+          <div class="price">$4.99 <span data-i18n="per4Months">/ 4 meses</span></div>
+          <p style="color: var(--muted); font-size: 14px;" data-i18n="planProDesc">Comprime archivos pesados y vuelve a comprimirlos sin límite hasta llegar a 1 MB.</p>
+          <ul class="features">
+            <li data-i18n="p1">&#10003; <strong>Archivos grandes (+5 MB a 100+ MB)</strong></li>
+            <li data-i18n="p2">&#10003; Re-compresión ilimitada hasta 1 MB o menos</li>
+            <li data-i18n="p3">&#10003; Procesamiento 100% local y privado</li>
+            <li data-i18n="p4">&#10003; Acceso completo por 120 días</li>
+          </ul>
+          <button type="button" onclick="openPaywall()" class="btn-plan btn-buy" data-i18n="btnBuyPro">Pagar con Tarjeta ($4.99 / 4 Meses) &rarr;</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="paywallModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:999; align-items:center; justify-content:center; padding:20px; overflow-y:auto;">
+    <div style="background:#111827; border:2px solid #3b82f6; border-radius:20px; max-width:440px; width:100%; padding:28px; text-align:center; position:relative; box-shadow:0 25px 50px rgba(0,0,0,0.8); margin:auto;">
+      <button type="button" onclick="document.getElementById('paywallModal').style.display='none'" style="position:absolute; top:14px; right:18px; background:none; border:none; color:#9ca3af; font-size:24px; cursor:pointer;">&times;</button>
+      <div style="display:inline-block; background:rgba(16,185,129,0.15); color:#34d399; padding:4px 12px; border-radius:99px; font-size:12px; font-weight:700; margin-bottom:10px;">DESBLOQUEO INSTANTÁNEO</div>
+      <h3 style="font-size:22px; margin-bottom:8px;">Activa tu Pase Pro (4 Meses)</h3>
+      <p id="paywallReason" style="color:#9ca3af; font-size:13px; margin-bottom:16px;">El plan gratuito permite archivos de hasta 5 MB y hasta 4 recompresiones. Paga con cualquier tarjeta para comprimir archivos grandes hasta 1 MB al instante.</p>
+      <div style="background:#090d16; border:1px solid #1f2937; border-radius:12px; padding:12px; margin-bottom:16px;">
+        <div style="font-size:28px; font-weight:800; color:#fff;">$4.99 <span style="font-size:13px; color:#9ca3af; font-weight:400;">USD / 120 días</span></div>
+      </div>
+      <div id="card-button-container" style="min-height: 150px;"></div>
+      <button type="button" onclick="document.getElementById('paywallModal').style.display='none'" style="background:none; border:none; color:#9ca3af; font-size:12px; cursor:pointer; text-decoration:underline; margin-top:12px;">Continuar con límite gratuito (hasta 5 MB y 4 pasadas)</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 PixelLite Pro. <span data-i18n="rights">Todos los derechos reservados.</span></p>
+    </div>
+  </footer>
+
+  <script src="app.js?v=45"></script>
+</body>
+</html>
+
+<script async src="https://googletagmanager.com"></script>
+<script src="https://paypal.com"></script>
 
 
   
