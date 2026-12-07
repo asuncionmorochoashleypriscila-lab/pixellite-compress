@@ -1,83 +1,313 @@
-const dropZone = document.getElementById('dropZone');
-const fileInput = document.getElementById('fileInput');
-const qualityRange = document.getElementById('qualityRange');
-const qualityValue = document.getElementById('qualityValue');
-const formatSelect = document.getElementById('formatSelect');
-const resultsContainer = document.getElementById('resultsContainer');
-const proBtn = document.getElementById('proBtn');
-
-qualityRange.addEventListener('input', () => {
-  qualityValue.textContent = `${qualityRange.value}%`;
-});
-
-dropZone.addEventListener('click', () => {
-  fileInput.click();
-});
-
-fileInput.addEventListener('change', (e) => {
-  const files = Array.from(e.target.files);
-  if (files.length > 3) {
-    alert('Free version allows up to 3 images at once. Unlock Pro Access for unlimited batch compression!');
-    processFiles(files.slice(0, 3));
-  } else {
-    processFiles(files);
-  }
-});
-
-proBtn.addEventListener('click', (e) => {
-  if (proBtn.getAttribute('href') === '#direct-payment-link') {
-    e.preventDefault();
-    alert('Pro Access checkout: Connect your PayPal.me or Ko-fi link here to receive direct payments!');
-  }
-});
-
-function formatBytes(bytes) {
-  if (bytes === 0) return '0 Bytes';
-  const k = 1024;
-  const sizes = ['Bytes', 'KB', 'MB'];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-function processFiles(files) {
-  resultsContainer.innerHTML = '';
-
-  files.forEach((file) => {
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = img.width;
-        canvas.height = img.height;
-
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0);
-
-        const quality = parseInt(qualityRange.value, 10) / 100;
-        const outputFormat = formatSelect.value;
-        const extension = outputFormat.split('/')[1];
-
-        canvas.toBlob((blob) => {
-          const compressedUrl = URL.createObjectURL(blob);
-          const originalSize = file.size;
-          const compressedSize = blob.size;
-          const savedPercent = Math.max(0, Math.round(((originalSize - compressedSize) / originalSize) * 100));
-
-          const card = document.createElement('div');
-          card.className = 'result-card';
-          card.innerHTML = `
-            <img src="${compressedUrl}" alt="Compressed preview">
-            <p><strong>${file.name}</strong></p>
-            <p>Before: ${formatBytes(originalSize)} → After: ${formatBytes(compressedSize)}</p>
-            <div class="stats-badge">Saved ${savedPercent}%</div><br>
-            <a href="${compressedUrl}" download="pixellite-${file.name.split('.')[0]}.${extension}" class="btn-download">Download Image</a>
-          `;
-          resultsContainer.appendChild(card);
-        }, outputFormat, quality);
-      };
-      img.src = event.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
+body {
+  background: #0f172a;
+  color: #f8fafc;
+  line-height: 1.6;
 }
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.navbar {
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid #1e293b;
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #38bdf8;
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  color: #ffffff;
+}
+
+.ad-banner {
+  background: #1e293b;
+  border: 1px dashed #334155;
+  text-align: center;
+  padding: 14px;
+  margin: 20px auto;
+  border-radius: 10px;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.hero {
+  text-align: center;
+  padding: 36px 0 24px;
+}
+
+.badge-top {
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #ffffff, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #94a3b8;
+  font-size: 1.08rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.compressor-box {
+  background: #1e293b;
+  border: 1px solid #334155;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  margin-bottom: 32px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #334155;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.controls input[type="range"] {
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.controls select {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  font-size: 0.95rem;
+}
+
+.drop-zone {
+  border: 2px dashed #38bdf8;
+  background: rgba(56, 189, 248, 0.06);
+  border-radius: 12px;
+  padding: 48px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.drop-zone:hover {
+  background: rgba(56, 189, 248, 0.14);
+  transform: translateY(-2px);
+}
+
+.drop-zone h3 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+.drop-zone p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.drop-zone input {
+  display: none;
+}
+
+.zip-bar {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  background: #0f172a;
+  padding: 14px 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  border: 1px solid #334155;
+}
+
+.results-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.result-card {
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  background: #0f172a;
+}
+
+.result-card img {
+  max-width: 100%;
+  max-height: 150px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.stats-badge {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  margin: 8px 0;
+}
+
+.btn-download, .btn-zip {
+  display: inline-block;
+  margin-top: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-download:hover, .btn-zip:hover {
+  background: #1d4ed8;
+}
+
+.pro-box {
+  background: linear-gradient(135deg, #1d4ed8, #0f172a);
+  border: 1px solid #3b82f6;
+  color: #ffffff;
+  padding: 36px;
+  border-radius: 16px;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.pro-box h2 {
+  margin-bottom: 10px;
+  font-size: 1.65rem;
+}
+
+.pro-box p {
+  color: #cbd5e1;
+  margin-bottom: 22px;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-pro {
+  display: inline-block;
+  background: #10b981;
+  color: #064e3b;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  transition: transform 0.2s;
+}
+
+.btn-pro:hover {
+  background: #34d399;
+  transform: scale(1.03);
+}
+
+.footer {
+  text-align: center;
+  padding: 24px 0;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  border-top: 1px solid #1e293b;
+  background: #0b1120;
+}
+
+.footer a {
+  color: #38bdf8;
+  text-decoration: none;
+  margin: 0 8px;
+  cursor: pointer;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: #1e293b;
+  border: 1px solid #334155;
+  padding: 28px;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  color: #e2e8f0;
+}
+
+.modal-content h3 {
+  margin-bottom: 12px;
+  color: #38bdf8;
+}
+
+.close-modal {
+  float: right;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: #94a3b8;
+}
+
