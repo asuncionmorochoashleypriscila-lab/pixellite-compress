@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PixelLite Compress - Compresor Inteligente de Imágenes, Word, Excel, PDF y ZIP</title>
-  <meta name="description" content="Re-comprime archivos pesados o ya comprimidos (.DOCX, .XLSX, .PDF y .ZIP) reduciendo su memoria interna en un solo archivo.">
-  <link rel="stylesheet" href="style.css">
+  <title>PixelLite Pro — Compresor Inteligente de Archivos &lt; 2MB</title>
+  <meta name="description" content="Reduce el peso de tus PDF, Word, Excel, ZIP e imágenes a menos de 2MB al instante. 100% privado en tu navegador.">
   <!-- Google tag (gtag.js) -->
   <script async src="https://googletagmanager.com"></script>
   <script>
@@ -14,113 +13,152 @@
     gtag('js', new Date());
     gtag('config', 'G-F960TVFLVC');
   </script>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --border: #1f2937;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1050px; margin: 0 auto; padding: 0 20px; }
+    
+    /* Navbar Profesional */
+    header { border-bottom: 1px solid var(--border); padding: 18px 0; background: rgba(9, 13, 22, 0.9); position: sticky; top: 0; z-index: 50; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .brand span { color: var(--primary); }
+    .badge-pro { background: var(--accent); color: #000; font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 800; display: none; }
+    .nav-actions { display: flex; gap: 15px; align-items: center; }
+    select { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+    .btn-nav-pro { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.2s; }
+    .btn-nav-pro:hover { background: var(--primary); color: #fff; }
+
+    /* Hero Section Estilo Silicon Valley */
+    .hero { text-align: center; padding: 60px 0 40px; }
+    .pill { display: inline-block; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; padding: 6px 16px; border-radius: 99px; font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+    h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; line-height: 1.15; margin-bottom: 18px; letter-spacing: -1px; }
+    h1 span { background: linear-gradient(90deg, #60a5fa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { color: var(--muted); font-size: 18px; max-width: 650px; margin: 0 auto 35px; }
+
+    /* Zona de Carga Principal */
+    .app-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 30px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6); }
+    .settings-bar { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .setting-item { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+    .setting-item label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    
+    .drop-area { border: 2px dashed #374151; border-radius: 16px; padding: 50px 20px; text-align: center; cursor: pointer; transition: 0.25s; background: rgba(255,255,255,0.01); }
+    .drop-area:hover { border-color: var(--primary); background: rgba(59, 130, 246, 0.05); }
+    .btn-upload { background: var(--primary); color: #fff; border: none; padding: 16px 36px; font-size: 17px; font-weight: 700; border-radius: 12px; cursor: pointer; box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.5); transition: 0.2s; margin-bottom: 12px; }
+    .btn-upload:hover { background: var(--primary-hover); transform: translateY(-2px); }
+    .drop-hint { color: var(--muted); font-size: 14px; }
+
+    /* Resultados */
+    .results-list { margin-top: 25px; display: flex; flex-direction: column; gap: 12px; }
+    .zip-all-bar { display: none; justify-content: space-between; align-items: center; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 14px 20px; border-radius: 12px; margin-top: 20px; }
+
+    /* Tabla de Precios Estilo SaaS */
+    .pricing-section { padding: 80px 0; text-align: center; }
+    .pricing-section h2 { font-size: 34px; margin-bottom: 12px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 40px; text-align: left; }
+    .plan-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 35px; position: relative; }
+    .plan-card.popular { border: 2px solid var(--primary); box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.3); }
+    .popular-tag { position: absolute; top: -14px; right: 24px; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 99px; }
+    .price { font-size: 42px; font-weight: 800; margin: 15px 0; }
+    .price span { font-size: 15px; color: var(--muted); font-weight: 400; }
+    .features { list-style: none; margin: 25px 0; display: flex; flex-direction: column; gap: 12px; color: #d1d5db; }
+    .btn-plan { display: block; width: 100%; text-align: center; padding: 14px; border-radius: 10px; font-weight: 700; text-decoration: none; transition: 0.2s; }
+    .btn-free { background: #1f2937; color: #fff; }
+    .btn-buy { background: var(--accent); color: #000; font-size: 16px; }
+    .btn-buy:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--muted); font-size: 14px; }
+    footer a { color: var(--muted); text-decoration: underline; cursor: pointer; margin: 0 10px; }
+  </style>
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="container nav-content">
-      <div class="logo" id="secretLogo" style="cursor: pointer; user-select: none;">PixelLite <span>Compress</span> <small id="proBadge" style="display:none; background:#10b981; color:#000; padding:2px 8px; border-radius:12px; font-size:12px; margin-left:6px; font-weight:bold;" data-i18n="proBadgeText">PRO ACTIVO</small></div>
-      <div class="lang-box">
-        <select id="languageSelector" aria-label="Select Language">
-          <option value="es" selected>🌐 Español</option>
-          <option value="en">🌐 English</option>
-          <option value="pt">🌐 Português</option>
-          <option value="fr">🌐 Français</option>
+  <header>
+    <div class="container nav">
+      <div class="brand" id="secretLogo">
+        ⚡ PixelLite <span>Pro</span>
+        <span class="badge-pro" id="proBadge">VIP ACTIVO</span>
+      </div>
+      <div class="nav-actions">
+        <select id="languageSelector" aria-label="Idioma">
+          <option value="es" selected>🇪🇸 Español</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="pt">🇧🇷 Português</option>
+          <option value="fr">🇫🇷 Français</option>
         </select>
+        <a href="#precios" class="btn-nav-pro" data-i18n="navUpgrade">Obtener Pro</a>
       </div>
     </div>
   </header>
 
-  <div class="container ad-banner">
-    <span class="ad-label" data-i18n="adLabel">Espacio Publicitario - Listo para Google AdSense</span>
-  </div>
-
-  <main class="container main-section">
+  <main class="container">
     <section class="hero">
-      <div class="badge-top" data-i18n="badgeTop">Diseñado para Límites Estrictos de 2MB y 5MB en Plataformas</div>
-      <h1 data-i18n="heroTitle">Compresor Inteligente de Imágenes, Word, Excel, PDF y ZIP</h1>
-      <p data-i18n="heroDesc">Re-comprime archivos pesados o ya comprimidos (.DOCX, .XLSX, .PDF y .ZIP) reduciendo su memoria interna una y otra vez en un solo archivo.</p>
-    </section>
+      <div class="pill" data-i18n="heroPill">🔒 100% Privado • Procesamiento instantáneo sin subir tus archivos</div>
+      <h1 data-i18n="heroTitle">Reduce archivos pesados a <span>menos de 2 MB</span> en segundos</h1>
+      <p class="subtitle" data-i18n="heroDesc">Optimiza PDF, Word, Excel, ZIP e imágenes manteniendo su calidad intacta. Ideal para plataformas universitarias, trámites y correo.</p>
 
-    <section class="compressor-box">
-      <div class="controls">
-        <div class="control-group">
-          <label for="qualityRange"><span data-i18n="qualityLabel">Nivel de Compresión:</span> <strong id="qualityValue">45%</strong></label>
-          <input type="range" id="qualityRange" min="10" max="90" value="45">
+      <div class="app-box">
+        <div class="settings-bar">
+          <div class="setting-item">
+            <label data-i18n="lblLevel">Potencia de Reducción</label>
+            <select id="qualityRange">
+              <option value="35" selected data-i18n="optExtreme">Extrema (&lt; 2 MB Garantizado)</option>
+              <option value="55" data-i18n="optBalanced">Equilibrada (Recomendado)</option>
+              <option value="80" data-i18n="optHigh">Alta Calidad (Ligero)</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label data-i18n="lblRes">Resolución Máxima</label>
+            <select id="maxWidthSelect">
+              <option value="600" selected>600px (Ultra Ligero)</option>
+              <option value="900">900px (Estándar Web)</option>
+              <option value="1400">1400px (Alta Definición)</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label data-i18n="lblFormat">Formato Imagen</label>
+            <select id="formatSelect">
+              <option value="image/jpeg">JPG (Universal)</option>
+              <option value="image/webp">WebP (Más liviano)</option>
+            </select>
+          </div>
         </div>
 
-        <div class="control-group">
-          <label for="maxWidthSelect" data-i18n="resLabel">Resolución Máxima:</label>
-          <select id="maxWidthSelect">
-            <option value="600" selected data-i18n="resUltra">600px (Modo Ultra &lt; 2MB)</option>
-            <option value="800" data-i18n="resLight">800px (Ligero &lt; 2MB)</option>
-            <option value="1024" data-i18n="resPortal">1024px (Portal / Correo)</option>
-            <option value="1600" data-i18n="resHD">1600px (Web HD)</option>
-          </select>
+        <div class="drop-area" id="dropZone">
+          <button type="button" class="btn-upload" data-i18n="btnSelect">Seleccionar Archivos</button>
+          <p class="drop-hint" id="limitText" data-i18n="dropHint">o arrastra aquí tus PDF, Word (.docx), Excel (.xlsx), ZIP o fotos (Gratis: 2 archivos por lote)</p>
+          <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.docx,.xlsx,.pdf,.zip" multiple style="display: none;">
         </div>
 
-        <div class="control-group">
-          <label for="formatSelect" data-i18n="formatLabel">Formato de Salida:</label>
-          <select id="formatSelect">
-            <option value="image/jpeg" data-i18n="fmtJpg">JPG (Menor Peso)</option>
-            <option value="image/webp" data-i18n="fmtWebp">WebP (Máxima Compresión)</option>
-          </select>
+        <div class="zip-all-bar" id="zipBar">
+          <span id="zipSummary" style="font-weight: 600;">¡Archivos optimizados!</span>
+          <button id="downloadAllZipBtn" class="btn-upload" style="padding: 10px 20px; font-size: 14px; margin: 0;" data-i18n="btnZipAll">Descargar Todo (.ZIP)</button>
         </div>
-      </div>
 
-      <div class="drop-zone" id="dropZone" style="cursor: pointer; user-select: none;">
-        <h3 data-i18n="dropTitle">Arrastra o Haz Clic Aquí para Elegir Imágenes, Word, Excel, PDF o .ZIP</h3>
-        <p id="limitText" data-i18n="dropSub">Selecciona hasta <strong>5 archivos gratis</strong> — reduce la memoria interna en un solo archivo listo para subir</p>
-        <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.docx,.xlsx,.pdf,.zip" multiple style="display: none;">
+        <div class="results-list" id="resultsContainer"></div>
       </div>
-
-      <div class="zip-bar" id="zipBar" style="display: none;">
-        <span id="zipSummary">¡Archivos listos!</span>
-        <button id="downloadAllZipBtn" class="btn-zip" data-i18n="downloadZipBtn">Descargar Todo en un Solo .ZIP</button>
-      </div>
-
-      <div id="resultsContainer" class="results-grid"></div>
     </section>
 
-    <section class="pro-box" id="proSection">
-      <h2 data-i18n="proTitle">¿Necesitas Comprimir Lotes Ilimitados de +100MB sin Restricciones?</h2>
-      <p data-i18n="proDesc">Procesa más de 50 archivos a la vez, desbloquea ajustes extremos de &lt;2MB y elimina los límites durante 4 meses.</p>
-      <a href="https://gumroad.com" target="_blank" id="proBtn" class="btn-pro" data-i18n="proBtn">Desbloquear Acceso Pro ($4.99 / 4 Meses)</a>
-    </section>
+    <section class="pricing-section" id="precios">
+      <h2 data-i18n="priceTitle">Planes simples y transparentes</h2>
+      <p style="color: var(--muted);" data-i18n="priceSub">Empieza gratis hoy mismo o desbloquea potencia ilimitada para todo tu semestre.</p>
 
-    <div class="ad-banner">
-      <span class="ad-label" data-i18n="adLabel">Espacio Publicitario - Listo para Google AdSense</span>
-    </div>
-  </main>
+      <div class="pricing-grid">
+        <div class="plan-card">
+          <h3 data-i18n="planFreeName">Plan Básico</h3>
+          <div class="price">$0 <span>/ gratis</span></div>
+          <p style="color: var(--muted); font-size: 14px;" data-i18n="planFreeDesc">Para tareas rápidas y archivos ocasionales.</p>
 
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 PixelLite Compress. <span data-i18n="rightsText">Todos los derechos reservados.</span> | 
-        <a onclick="openModal('privacyModal')" data-i18n="privacyLink">Política de Privacidad</a> | 
-        <a onclick="openModal('termsModal')" data-i18n="termsLink">Términos de Servicio</a>
-      </p>
-    </div>
-  </footer>
-
-  <div id="privacyModal" class="modal">
-    <div class="modal-content">
-      <span class="close-modal" onclick="closeModal('privacyModal')">&times;</span>
-      <h3 data-i18n="privacyTitle">Política de Privacidad</h3>
-      <p data-i18n="privacyBody">En PixelLite Compress, toda la compresión ocurre 100% localmente dentro de tu navegador web. Tus archivos nunca se suben ni se guardan en ningún servidor externo.</p>
-    </div>
-  </div>
-
-  <div id="termsModal" class="modal">
-    <div class="modal-content">
-      <span class="close-modal" onclick="closeModal('termsModal')">&times;</span>
-      <h3 data-i18n="termsTitle">Términos de Servicio</h3>
-      <p data-i18n="termsBody">PixelLite Compress se proporciona como una utilidad en línea para optimizar imágenes, documentos Word, Excel, PDF y archivos ZIP.</p>
-    </div>
-  </div>
-
-  <script src="app.js?v=12"></script>
-</body>
-</html>
 
 
 
