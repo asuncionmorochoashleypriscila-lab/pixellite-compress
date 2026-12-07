@@ -8,7 +8,6 @@ const resultsContainer = document.getElementById('resultsContainer');
 const zipBar = document.getElementById('zipBar');
 const zipSummary = document.getElementById('zipSummary');
 const downloadAllZipBtn = document.getElementById('downloadAllZipBtn');
-const proBtn = document.getElementById('proBtn');
 const languageSelector = document.getElementById('languageSelector');
 
 let processedBlobs = [];
@@ -18,13 +17,13 @@ const translations = {
     adLabel: "Advertisement Space - Ready for Google AdSense",
     badgeTop: "Built for Strict 2MB & 5MB Portal Upload Limits",
     heroTitle: "Smart Image, Word, Excel, PDF & ZIP Shrinker",
-    heroDesc: "Standard ZIP tools barely shrink heavy files. PixelLite deeply compresses images inside .DOCX, .XLSX, .PDF and .ZIP files right in your browser.",
+    heroDesc: "Standard ZIP tools barely shrink heavy files. PixelLite deeply compresses images inside .DOCX, .XLSX, .PDF and .ZIP files—or splits oversized files into <2MB parts right in your browser.",
     qualityLabel: "Compression Strength:",
     resLabel: "Max Resolution:",
     resOrig: "Original Size",
     formatLabel: "Output Format:",
     dropTitle: "Drag & Drop or Click Here to Select Images, Word, Excel, PDF or .ZIP",
-    dropSub: "Select up to <strong>5 free files</strong> — shrinks internal media and optimizes documents automatically",
+    dropSub: "Select up to <strong>5 free files</strong> — shrinks internal media or splits large files into <2MB parts",
     downloadZipBtn: "Download All as Single .ZIP",
     proTitle: "Need Unlimited 100MB+ Batch ZIP & Priority Processing?",
     proDesc: "Process 50+ files simultaneously, unlock extreme <2MB compression presets, and remove all batch limits forever.",
@@ -36,19 +35,55 @@ const translations = {
     adLabel: "Espacio Publicitario - Listo para Google AdSense",
     badgeTop: "Diseñado para Límites Estrictos de 2MB y 5MB en Plataformas",
     heroTitle: "Compresor Inteligente de Imágenes, Word, Excel, PDF y ZIP",
-    heroDesc: "Los compresores ZIP normales apenas reducen archivos pesados. PixelLite comprime profundamente las imágenes dentro de archivos .DOCX, .XLSX, .PDF y .ZIP directo en tu navegador.",
+    heroDesc: "Los compresores ZIP normales apenas reducen archivos pesados. PixelLite comprime profundamente las imágenes dentro de archivos .DOCX, .XLSX, .PDF y .ZIP, o divide archivos grandes en partes de <2MB directo en tu navegador.",
     qualityLabel: "Nivel de Compresión:",
     resLabel: "Resolución Máxima:",
     resOrig: "Tamaño Original",
     formatLabel: "Formato de Salida:",
     dropTitle: "Arrastra o Haz Clic Aquí para Elegir Imágenes, Word, Excel, PDF o .ZIP",
-    dropSub: "Selecciona hasta <strong>5 archivos gratis</strong> — reduce fotos internas y optimiza documentos automáticamente",
+    dropSub: "Selecciona hasta <strong>5 archivos gratis</strong> — reduce fotos internas o divide archivos grandes en partes de <2MB",
     downloadZipBtn: "Descargar Todo en un Solo .ZIP",
     proTitle: "¿Necesitas Comprimir Lotes Ilimitados de +100MB sin Restricciones?",
     proDesc: "Procesa más de 50 archivos a la vez, desbloquea ajustes extremos de <2MB y elimina todos los límites para siempre.",
     proBtn: "Desbloquear Acceso Pro ($4.99 / De por vida)",
     privacyLink: "Política de Privacidad",
     termsLink: "Términos de Servicio"
+  },
+  pt: {
+    adLabel: "Espaço Publicitário - Pronto para o Google AdSense",
+    badgeTop: "Feito para Limites Estritos de Upload de 2MB e 5MB",
+    heroTitle: "Compressor Inteligente de Imagens, Word, Excel, PDF e ZIP",
+    heroDesc: "Ferramentas ZIP comuns quase não reduzem arquivos pesados. O PixelLite comprime imagens dentro de .DOCX, .XLSX, .PDF e .ZIP ou divide arquivos grandes em partes <2MB no seu navegador.",
+    qualityLabel: "Força de Compressão:",
+    resLabel: "Resolução Máxima:",
+    resOrig: "Tamanho Original",
+    formatLabel: "Formato de Saída:",
+    dropTitle: "Arraste ou Clique Aqui para Selecionar Imagens, Word, Excel, PDF ou .ZIP",
+    dropSub: "Selecione até <strong>5 arquivos grátis</strong> — reduz mídia interna ou divide arquivos em partes <2MB",
+    downloadZipBtn: "Baixar Tudo em um Único .ZIP",
+    proTitle: "Precisa de Compressão em Lote Ilimitada de 100MB+?",
+    proDesc: "Processe mais de 50 arquivos simultaneamente e remova todos os limites para sempre.",
+    proBtn: "Desbloquear Acesso Pro ($4.99 / Vitalício)",
+    privacyLink: "Política de Privacidade",
+    termsLink: "Termos de Serviço"
+  },
+  fr: {
+    adLabel: "Espace Publicitaire - Prêt pour Google AdSense",
+    badgeTop: "Conçu pour les Limites Strictes d'Envoi de 2 Mo et 5 Mo",
+    heroTitle: "Compresseur Intelligent d'Images, Word, Excel, PDF et ZIP",
+    heroDesc: "Les outils ZIP classiques réduisent à peine les fichiers lourds. PixelLite compresse les images dans les fichiers .DOCX, .XLSX, .PDF et .ZIP ou divise les gros fichiers en parties <2 Mo dans votre navigateur.",
+    qualityLabel: "Force de Compression :",
+    resLabel: "Résolution Max :",
+    resOrig: "Taille Originale",
+    formatLabel: "Format de Sortie :",
+    dropTitle: "Glissez-Déposez ou Cliquez Ici pour Sélectionner Images, Word, Excel, PDF ou .ZIP",
+    dropSub: "Sélectionnez jusqu'à <strong>5 fichiers gratuits</strong> — compresse les médias internes ou divise en parties <2 Mo",
+    downloadZipBtn: "Tout Télécharger en un Seul .ZIP",
+    proTitle: "Besoin d'une Compression par Lot Illimitée de 100 Mo+ ?",
+    proDesc: "Traitez plus de 50 fichiers simultanément et supprimez toutes les limites à vie.",
+    proBtn: "Débloquer l'Accès Pro (4,99 $ / À vie)",
+    privacyLink: "Politique de Confidentialité",
+    termsLink: "Conditions d'Utilisation"
   }
 };
 
@@ -153,7 +188,6 @@ function compressImageBlob(blob, quality, maxWidth, outputFormat) {
     img.src = url;
   });
 }
-
 function createDownloadButton(url, filename, label) {
   const btn = document.createElement('a');
   btn.href = url;
@@ -287,6 +321,7 @@ function closeModal(id) {
   const el = document.getElementById(id);
   if (el) el.style.display = 'none';
 }
+
 
 
 
