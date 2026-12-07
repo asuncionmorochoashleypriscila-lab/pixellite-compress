@@ -17,14 +17,14 @@ const translations = {
   en: {
     adLabel: "Advertisement Space - Ready for Google AdSense",
     badgeTop: "Built for Strict 2MB & 5MB Portal Upload Limits",
-    heroTitle: "Smart Image, Word & ZIP File Shrinker",
-    heroDesc: "Standard ZIP tools barely shrink heavy files. PixelLite deeply compresses images inside .DOCX and .ZIP files—or splits oversized files into <2MB parts right in your browser.",
+    heroTitle: "Smart Image, Word, Excel, PDF & ZIP Shrinker",
+    heroDesc: "Standard ZIP tools barely shrink heavy files. PixelLite deeply compresses images inside .DOCX, .XLSX, .PDF and .ZIP files right in your browser.",
     qualityLabel: "Compression Strength:",
     resLabel: "Max Resolution:",
     resOrig: "Original Size",
     formatLabel: "Output Format:",
-    dropTitle: "Drag & Drop or Click Here to Select Images, Word (.DOCX) or .ZIP Files",
-    dropSub: "Select up to <strong>5 free files</strong> — shrinks internal media or splits large files into <2MB parts",
+    dropTitle: "Drag & Drop or Click Here to Select Images, Word, Excel, PDF or .ZIP",
+    dropSub: "Select up to <strong>5 free files</strong> — shrinks internal media and optimizes documents automatically",
     downloadZipBtn: "Download All as Single .ZIP",
     proTitle: "Need Unlimited 100MB+ Batch ZIP & Priority Processing?",
     proDesc: "Process 50+ files simultaneously, unlock extreme <2MB compression presets, and remove all batch limits forever.",
@@ -35,56 +35,20 @@ const translations = {
   es: {
     adLabel: "Espacio Publicitario - Listo para Google AdSense",
     badgeTop: "Diseñado para Límites Estrictos de 2MB y 5MB en Plataformas",
-    heroTitle: "Compresor Inteligente de Imágenes, Word y Archivos ZIP",
-    heroDesc: "Los compresores ZIP normales apenas reducen archivos pesados. PixelLite comprime profundamente las imágenes dentro de archivos .DOCX y .ZIP, o divide archivos grandes en partes de <2MB directo en tu navegador.",
+    heroTitle: "Compresor Inteligente de Imágenes, Word, Excel, PDF y ZIP",
+    heroDesc: "Los compresores ZIP normales apenas reducen archivos pesados. PixelLite comprime profundamente las imágenes dentro de archivos .DOCX, .XLSX, .PDF y .ZIP directo en tu navegador.",
     qualityLabel: "Nivel de Compresión:",
     resLabel: "Resolución Máxima:",
     resOrig: "Tamaño Original",
     formatLabel: "Formato de Salida:",
-    dropTitle: "Arrastra o Haz Clic Aquí para Elegir Imágenes, Word (.DOCX) o .ZIP",
-    dropSub: "Selecciona hasta <strong>5 archivos gratis</strong> — reduce fotos internas o divide archivos grandes en partes de <2MB",
+    dropTitle: "Arrastra o Haz Clic Aquí para Elegir Imágenes, Word, Excel, PDF o .ZIP",
+    dropSub: "Selecciona hasta <strong>5 archivos gratis</strong> — reduce fotos internas y optimiza documentos automáticamente",
     downloadZipBtn: "Descargar Todo en un Solo .ZIP",
     proTitle: "¿Necesitas Comprimir Lotes Ilimitados de +100MB sin Restricciones?",
     proDesc: "Procesa más de 50 archivos a la vez, desbloquea ajustes extremos de <2MB y elimina todos los límites para siempre.",
     proBtn: "Desbloquear Acceso Pro ($4.99 / De por vida)",
     privacyLink: "Política de Privacidad",
     termsLink: "Términos de Servicio"
-  },
-  pt: {
-    adLabel: "Espaço Publicitário - Pronto para o Google AdSense",
-    badgeTop: "Feito para Limites Estritos de Upload de 2MB e 5MB",
-    heroTitle: "Compressor Inteligente de Imagens, Word e Arquivos ZIP",
-    heroDesc: "Ferramentas ZIP comuns quase não reduzem arquivos pesados. O PixelLite comprime imagens dentro de .DOCX e .ZIP ou divide arquivos grandes em partes <2MB no seu navegador.",
-    qualityLabel: "Força de Compressão:",
-    resLabel: "Resolução Máxima:",
-    resOrig: "Tamanho Original",
-    formatLabel: "Formato de Saída:",
-    dropTitle: "Arraste ou Clique Aqui para Selecionar Imagens, Word (.DOCX) ou .ZIP",
-    dropSub: "Selecione até <strong>5 arquivos grátis</strong> — reduz mídia interna ou divide arquivos em partes <2MB",
-    downloadZipBtn: "Baixar Tudo em um Único .ZIP",
-    proTitle: "Precisa de Compressão em Lote Ilimitada de 100MB+?",
-    proDesc: "Processe mais de 50 arquivos simultaneamente e remova todos os limites para sempre.",
-    proBtn: "Desbloquear Acesso Pro ($4.99 / Vitalício)",
-    privacyLink: "Política de Privacidade",
-    termsLink: "Termos de Serviço"
-  },
-  fr: {
-    adLabel: "Espace Publicitaire - Prêt pour Google AdSense",
-    badgeTop: "Conçu pour les Limites Strictes d'Envoi de 2 Mo et 5 Mo",
-    heroTitle: "Compresseur Intelligent d'Images, Word et Fichiers ZIP",
-    heroDesc: "Les outils ZIP classiques réduisent à peine les fichiers lourds. PixelLite compresse les images dans les fichiers .DOCX et .ZIP ou divise les gros fichiers en parties <2 Mo dans votre navigateur.",
-    qualityLabel: "Force de Compression :",
-    resLabel: "Résolution Max :",
-    resOrig: "Taille Originale",
-    formatLabel: "Format de Sortie :",
-    dropTitle: "Glissez-Déposez ou Cliquez Ici pour Sélectionner Images, Word (.DOCX) ou .ZIP",
-    dropSub: "Sélectionnez jusqu'à <strong>5 fichiers gratuits</strong> — compresse les médias internes ou divise en parties <2 Mo",
-    downloadZipBtn: "Tout Télécharger en un Seul .ZIP",
-    proTitle: "Besoin d'une Compression par Lot Illimitée de 100 Mo+ ?",
-    proDesc: "Traitez plus de 50 fichiers simultanément et supprimez toutes les limites à vie.",
-    proBtn: "Débloquer l'Accès Pro (4,99 $ / À vie)",
-    privacyLink: "Politique de Confidentialité",
-    termsLink: "Conditions d'Utilisation"
   }
 };
 
@@ -92,25 +56,19 @@ function applyLanguage(lang) {
   const dict = translations[lang] || translations.en;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
-    if (dict[key]) {
-      el.innerHTML = dict[key];
-    }
+    if (dict[key]) el.innerHTML = dict[key];
   });
 }
 
 if (languageSelector) {
-  languageSelector.addEventListener('change', (e) => {
-    applyLanguage(e.target.value);
-  });
+  languageSelector.addEventListener('change', (e) => applyLanguage(e.target.value));
 }
 
 qualityRange.addEventListener('input', () => {
   qualityValue.textContent = qualityRange.value + '%';
 });
 
-dropZone.addEventListener('click', () => {
-  fileInput.click();
-});
+dropZone.addEventListener('click', () => fileInput.click());
 
 dropZone.addEventListener('dragover', (e) => {
   e.preventDefault();
@@ -134,19 +92,21 @@ fileInput.addEventListener('change', (e) => {
 function handleIncomingFiles(files) {
   if (!files.length) return;
   if (files.length > 5) {
-    alert('Free version allows up to 5 files at once. Unlock Pro Access for unlimited batch compression!');
+    alert('La versión gratuita permite hasta 5 archivos a la vez.');
     processFiles(files.slice(0, 5));
   } else {
     processFiles(files);
   }
 }
 
-proBtn.addEventListener('click', (e) => {
-  if (proBtn.getAttribute('href') === '#direct-payment-link') {
-    e.preventDefault();
-    alert('Connect your PayPal.me or Ko-fi link in index.html to receive direct $4.99 payments!');
-  }
-});
+if (proBtn) {
+  proBtn.addEventListener('click', (e) => {
+    if (proBtn.getAttribute('href') === '#direct-payment-link') {
+      e.preventDefault();
+      alert('Conecta tu enlace de pago en index.html para recibir pagos directos.');
+    }
+  });
+}
 
 downloadAllZipBtn.addEventListener('click', async () => {
   if (!processedBlobs.length || typeof JSZip === 'undefined') return;
@@ -159,9 +119,10 @@ downloadAllZipBtn.addEventListener('click', async () => {
   const a = document.createElement('a');
   a.href = url;
   a.download = 'PixelLite-Optimized-' + formatBytes(content.size).replace(/\s/g, '') + '.zip';
+  document.body.appendChild(a);
   a.click();
+  document.body.removeChild(a);
 });
-
 function formatBytes(bytes) {
   if (bytes === 0) return '0 Bytes';
   const k = 1024;
@@ -170,44 +131,32 @@ function formatBytes(bytes) {
   return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
 }
 
-function processFiles(files) {
-  resultsContainer.innerHTML = '';
-  processedBlobs = [];
-  zipBar.style.display = 'none';
-
-  files.forEach((file) => {
-    const lowerName = file.name.toLowerCase();
-    if (file.type.startsWith('image/')) {
-      compressSingleImage(file);
-    } else if ((lowerName.endsWith('.docx') || lowerName.endsWith('.zip')) && typeof JSZip !== 'undefined') {
-      deepCompressArchive(file);
-    } else {
-      splitLargeFile(file);
-    }
-  });
-}
-
-function recompressImageBlob(blob, mimeType, quality, maxWidth) {
+// Función auxiliar para comprimir cualquier imagen (suelta o dentro de Word/Excel/ZIP)
+function compressImageBlob(blob, quality, maxWidth, outputFormat) {
   return new Promise((resolve) => {
-    const url = URL.createObjectURL(blob);
     const img = new Image();
+    const url = URL.createObjectURL(blob);
     img.onload = () => {
-      let w = img.width;
-      let h = img.height;
-      const limit = maxWidth > 0 ? maxWidth : 1280;
-      if (w > limit) {
-        h = Math.round((h * limit) / w);
-        w = limit;
+      URL.revokeObjectURL(url);
+      let width = img.width;
+      let height = img.height;
+
+      if (maxWidth && width > maxWidth) {
+        height = Math.round((height * maxWidth) / width);
+        width = maxWidth;
       }
+
       const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
+      canvas.width = width;
+      canvas.height = height;
       const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, w, h);
-      canvas.toBlob((newBlob) => {
-        URL.revokeObjectURL(url);
-        resolve(newBlob && newBlob.size < blob.size ? newBlob : blob);
-      }, mimeType, quality);
+      ctx.drawImage(img, 0, 0, width, height);
+
+      canvas.toBlob(
+        (resultBlob) => resolve(resultBlob || blob),
+        outputFormat || 'image/jpeg',
+        quality
+      );
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
@@ -217,133 +166,124 @@ function recompressImageBlob(blob, mimeType, quality, maxWidth) {
   });
 }
 
+// Crea el botón de descarga seguro para cada archivo procesado
 function createDownloadButton(url, filename, label) {
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  link.className = 'btn-download';
-  link.style.margin = '4px';
-  link.textContent = label;
-  return link;
+  const btn = document.createElement('a');
+  btn.href = url;
+  btn.download = filename;
+  btn.className = 'download-btn';
+  btn.style.display = 'inline-block';
+  btn.style.marginTop = '10px';
+  btn.style.padding = '8px 16px';
+  btn.style.background = '#38bdf8';
+  btn.style.color = '#0f172a';
+  btn.style.fontWeight = 'bold';
+  btn.style.borderRadius = '6px';
+  btn.style.textDecoration = 'none';
+  btn.textContent = label;
+  return btn;
 }
 
-async function compressSingleImage(file) {
+function updateZipBar() {
+  if (processedBlobs.length > 0) {
+    zipBar.style.display = 'flex';
+    zipSummary.textContent = processedBlobs.length + ' archivo(s) optimizado(s) listo(s)';
+  }
+}
+
+async function processFiles(files) {
+  resultsContainer.innerHTML = '';
+  processedBlobs = [];
+  zipBar.style.display = 'none';
+
   const quality = parseInt(qualityRange.value, 10) / 100;
-  const maxWidth = parseInt(maxWidthSelect.value, 10);
-  const outputFormat = formatSelect.value;
-  const extension = outputFormat.split('/')[1];
+  const maxWidth = maxWidthSelect.value === 'original' ? null : parseInt(maxWidthSelect.value, 10);
+  const selectedFormat = formatSelect.value;
 
-  const compressedBlob = await recompressImageBlob(file, outputFormat, quality, maxWidth);
-  const compressedUrl = URL.createObjectURL(compressedBlob);
-  const outName = 'pixellite-' + file.name.split('.')[0] + '.' + extension;
-Usa el código con precaución.
-processedBlobs.push({ filename: outName, blob: compressedBlob }); 
-updateZipBar();
-const savedPercent = Math.max(0, Math.round(((file.size - compressedBlob.size) / file.size) * 100)); 
-const card = document.createElement('div'); 
-card.className = 'result-card';
-const imgEl = document.createElement('img'); 
-imgEl.src = compressedUrl; 
-imgEl.alt = 'Vista previa';
-const titleEl = document.createElement('p'); 
-títuloEl.innerHTML = ' ' +Nombre del archivo+ ' ';
-const sizeEl = document.createElement('p'); 
-sizeEl.innerHTML = formatBytes(file.size) + ' → ' + formatBytes(compressedBlob.size) + ' ';
-const badgeEl = document.createElement('div'); 
-badgeEl.className = 'stats-badge'; 
-badgeEl.textContent = 'Guardado ' + savedPercent + '%';
-tarjeta.append(imgEl, titleEl, sizeEl, badgeEl, document.createElement('br'), createDownloadButton(compressedUrl, outName, 'Descargar imagen')); 
-resultsContainer.appendChild(tarjeta); 
+  for (const file of files) {
+    const lowerName = file.name.toLowerCase();
+    const card = document.createElement('div');
+    card.className = 'result-card';
+    card.style.padding = '15px';
+    card.style.marginBottom = '12px';
+    card.style.border = '1px solid rgba(255,255,255,0.15)';
+    card.style.borderRadius = '8px';
+
+    const titleEl = document.createElement('h4');
+    titleEl.textContent = `Procesando: ${file.name} (${formatBytes(file.size)})...`;
+    card.appendChild(titleEl);
+    resultsContainer.appendChild(card);
+
+    try {
+      let finalBlob = file;
+      let finalName = file.name;
+
+      // 1. IMÁGENES SUELTAS
+      if (file.type.startsWith('image/')) {
+        const mime = selectedFormat === 'webp' ? 'image/webp' : 'image/jpeg';
+        const ext = selectedFormat === 'webp' ? '.webp' : '.jpg';
+        finalBlob = await compressImageBlob(file, quality, maxWidth, mime);
+        finalName = file.name.replace(/\.[^/.]+$/, '') + '_compressed' + ext;
+      }
+      // 2. WORD (.docx), EXCEL (.xlsx) O ZIP (.zip)
+      else if ((lowerName.endsWith('.docx') || lowerName.endsWith('.xlsx') || lowerName.endsWith('.zip')) && typeof JSZip !== 'undefined') {
+        const zip = await JSZip.loadAsync(file);
+        const fileKeys = Object.keys(zip.files);
+
+        for (const key of fileKeys) {
+          if (!zip.files[key].dir && /\.(jpe?g|png|webp)$/i.test(key)) {
+            const imgBlob = await zip.files[key].async('blob');
+            const compressedImg = await compressImageBlob(imgBlob, quality, maxWidth || 1600, 'image/jpeg');
+            zip.file(key, compressedImg);
+          }
+        }
+        finalBlob = await zip.generateAsync({
+          type: 'blob',
+          compression: 'DEFLATE',
+          compressionOptions: { level: 9 }
+        });
+        finalName = 'comprimido_' + file.name;
+      }
+      // 3. ARCHIVOS PDF (.pdf)
+      else if (lowerName.endsWith('.pdf') && typeof PDFLib !== 'undefined') {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer);
+        const compressedBytes = await pdfDoc.save({ useObjectStreams: true });
+        finalBlob = new Blob([compressedBytes], { type: 'application/pdf' });
+        finalName = 'comprimido_' + file.name;
+      }
+      // 4. OTROS ARCHIVOS
+      else if (typeof JSZip !== 'undefined') {
+        const zip = new JSZip();
+        zip.file(file.name, file);
+        finalBlob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 9 } });
+        finalName = file.name + '.zip';
+      }
+
+      const fileUrl = URL.createObjectURL(finalBlob);
+      processedBlobs.push({ filename: finalName, blob: finalBlob });
+
+      const savedPercent = Math.max(0, Math.round((1 - finalBlob.size / file.size) * 100));
+      titleEl.textContent = `${finalName} — ${formatBytes(file.size)} → ${formatBytes(finalBlob.size)} (-${savedPercent}%)`;
+
+      const label = `Descargar (${formatBytes(finalBlob.size)})`;
+      card.appendChild(createDownloadButton(fileUrl, finalName, label));
+      updateZipBar();
+
+    } catch (err) {
+      console.error(err);
+      titleEl.textContent = `Error al procesar ${file.name}. Verifica que el archivo no esté protegido con contraseña.`;
+    }
+  }
 }
-función asíncrona deepCompressArchive(file) { 
-const statusCard = document.createElement('div'); 
-statusCard.className = 'result-card'; 
-statusCard.innerHTML = ' ' +Nombre del archivo+ ' Escaneando y reduciendo imágenes internas...'; 
-resultsContainer.appendChild(statusCard);
-try { 
-const zip = await JSZip.loadAsync(file); 
-const quality = parseInt(qualityRange.value, 10) / 100; 
-const maxWidth = parseInt(maxWidthSelect.value, 10) || 1024; 
-let imagesOptimized = 0;
-const entries = Object.keys(zip.files); 
-for (const path of entries) { 
-const entry = zip.files[path]; 
-if (!entry.dir && /.(jpe?g|png|webp)$/i.test(path)) { 
-const origBlob = await entry.async('blob'); 
-const mime = /.png$/i.test(path) ? 'image/png' : 'image/jpeg'; 
-const shrunkBlob = await recompressImageBlob(origBlob, mime, quality, maxWidth); 
-if (shrunkBlob.size < origBlob.size) { 
-zip.file(path, shrunkBlob); 
-imagesOptimized++; 
-} 
-} 
+
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = 'flex';
 }
-const rebuiltBlob = await zip.generateAsync({ 
-type: 'blob', 
-compression: 'DEFLATE', 
-compressionOptions: { level: 9 } 
-});
-const outName = 'encogido-' +Nombre del archivo; 
-const outUrl = URL.createObjectURL(rebuiltBlob); 
-processedBlobs.push({ filename: outName, blob: rebuiltBlob }); 
-updateZipBar();
-const savedPercent = Math.max(0, Math.round(((file.size - rebuiltBlob.size) / file.size) * 100)); 
-statusCard.innerHTML = '';
-const titleEl = document.createElement('p'); 
-títuloEl.innerHTML = ' ' +Nombre del archivo+ ' ';
-const sizeEl = document.createElement('p'); 
-sizeEl.innerHTML = formatBytes(file.size) + ' → ' + formatBytes(rebuiltBlob.size) + ' ';
-const badgeEl = document.createElement('div'); 
-badgeEl.className = 'stats-badge'; 
-badgeEl.textContent = 'Guardado ' + savedPercent + '% (' + imagesOptimized + ' imágenes internas reducidas)';
-statusCard.append(titleEl, sizeEl, badgeEl, document.createElement('br'), createDownloadButton(outUrl, outName, 'Descargar archivo reducido')); 
-} catch (err) { 
-statusCard.remove(); 
-splitLargeFile(file); 
-} 
-}
-función asíncrona splitLargeFile(archivo) { 
-const chunkLimit = 1.9 * 1024 * 1024; 
-const totalParts = Math.max(1, Math.ceil(archivo.size / chunkLimit));
-const tarjeta = document.createElement('div'); 
-tarjeta.className = 'result-card';
-const titleEl = document.createElement('p'); 
-títuloEl.innerHTML = ' ' +Nombre del archivo+ ' (' + formatBytes(file.size) + ') ';
-const descEl = document.createElement('p'); 
-descEl.textContent = totalParts === 1 ? 'Empaquetado en un ZIP ligero de menos de 2 MB:' : 'Dividido en ' + totalParts + ' partes ZIP (<2 MB cada una) para portales estrictos:';
-const badgeEl = document.createElement('div'); 
-badgeEl.className = 'stats-badge'; 
-badgeEl.textContent = totalParts === 1 ? 'Under 2MB Ready' : totalParts + ' Safe Parts Ready';
-tarjeta.append(titleEl, descEl, badgeEl, document.createElement('br'));
-for (let i = 0; i < totalParts; i++) { 
-const start = i * chunkLimit; 
-const end = Math.min(start + chunkLimit, file.size); 
-const slice = file.slice(start, end); 
-const partName = totalParts === 1 ?Nombre del archivo+ '.zip' :Nombre del archivo+ '-Parte' + (i + 1) + 'de' + totalPartes + '.zip'; 
-let partBlob = slice;
-if (typeof JSZip !== 'undefined') { 
-const partZip = new JSZip(); 
-partZip.file(totalParts === 1 ?Nombre del archivo:Nombre del archivo+ '.part' + (i + 1), slice); 
-partBlob = await partZip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 9 } }); 
-}
-const partUrl = URL.createObjectURL(partBlob); 
-processedBlobs.push({ filename: partName, blob: partBlob }); 
-const label = totalParts === 1 ? 'Descargar .ZIP' : 'Parte ' + (i + 1) + ' (' + formatBytes(partBlob.size) + ')'; 
-card.appendChild(createDownloadButton(partUrl, partName, label)); 
-}
-actualizarZipBar(); 
-resultsContainer.appendChild(card); 
-}
-function updateZipBar() { 
-if (processedBlobs.length > 0) { 
-zipBar.style.display = 'flex'; 
-zipSummary.textContent = processedBlobs.length + ' archivo(s) optimizado(s) listo(s)'; 
-} 
-}
-function openModal(id) { 
-document.getElementById(id).style.display = 'flex'; 
-}
-function closeModal(id) { 
-document.getElementById(id).style.display = 'none'; 
+
+function closeModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = 'none';
 }
 
