@@ -105,7 +105,7 @@ if (languageSelector) {
 }
 
 qualityRange.addEventListener('input', () => {
-  qualityValue.textContent = `${qualityRange.value}%`;
+  qualityValue.textContent = qualityRange.value + '%';
 });
 
 dropZone.addEventListener('click', () => {
@@ -124,13 +124,11 @@ dropZone.addEventListener('dragleave', () => {
 dropZone.addEventListener('drop', (e) => {
   e.preventDefault();
   dropZone.style.background = 'rgba(56, 189, 248, 0.06)';
-  const files = Array.from(e.dataTransfer.files);
-  handleIncomingFiles(files);
+  handleIncomingFiles(Array.from(e.dataTransfer.files));
 });
 
 fileInput.addEventListener('change', (e) => {
-  const files = Array.from(e.target.files);
-  handleIncomingFiles(files);
+  handleIncomingFiles(Array.from(e.target.files));
 });
 
 function handleIncomingFiles(files) {
@@ -146,7 +144,7 @@ function handleIncomingFiles(files) {
 proBtn.addEventListener('click', (e) => {
   if (proBtn.getAttribute('href') === '#direct-payment-link') {
     e.preventDefault();
-    alert('Connect your PayPal.me or Ko-fi link in index.html to accept $4.99 Pro payments!');
+    alert('Connect your PayPal.me or Ko-fi link in index.html to receive direct $4.99 payments!');
   }
 });
 
@@ -160,7 +158,7 @@ downloadAllZipBtn.addEventListener('click', async () => {
   const url = URL.createObjectURL(content);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `PixelLite-Optimized-${formatBytes(content.size).replace(/\s/g, '')}.zip`;
+  a.download = 'PixelLite-Optimized-' + formatBytes(content.size).replace(/\s/g, '') + '.zip';
   a.click();
 });
 
@@ -219,6 +217,16 @@ function recompressImageBlob(blob, mimeType, quality, maxWidth) {
   });
 }
 
+function createDownloadButton(url, filename, label) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.className = 'btn-download';
+  link.style.margin = '4px';
+  link.textContent = label;
+  return link;
+}
+
 async function compressSingleImage(file) {
   const quality = parseInt(qualityRange.value, 10) / 100;
   const maxWidth = parseInt(maxWidthSelect.value, 10);
@@ -227,10 +235,115 @@ async function compressSingleImage(file) {
 
   const compressedBlob = await recompressImageBlob(file, outputFormat, quality, maxWidth);
   const compressedUrl = URL.createObjectURL(compressedBlob);
-  const outName = `pixellite-${file.name.split('.')[0]}.${extension}`;
-  processedBlobs.push({ filename: outName, blob: compressedBlob });
-  updateZipBar();
-
-  const savedPercent = Math.max(0, Math.round(((file.size - compressedBlob.size) / file.size) * 100));
-  const card = document.createElement('div');
+  const outName = 'pixellite-' + file.name.split('.')[0] + '.' + extension;
+Usa el código con precaución.
+processedBlobs.push({ filename: outName, blob: compressedBlob }); 
+updateZipBar();
+const savedPercent = Math.max(0, Math.round(((file.size - compressedBlob.size) / file.size) * 100)); 
+const card = document.createElement('div'); 
+card.className = 'result-card';
+const imgEl = document.createElement('img'); 
+imgEl.src = compressedUrl; 
+imgEl.alt = 'Vista previa';
+const titleEl = document.createElement('p'); 
+títuloEl.innerHTML = ' ' +Nombre del archivo+ ' ';
+const sizeEl = document.createElement('p'); 
+sizeEl.innerHTML = formatBytes(file.size) + ' → ' + formatBytes(compressedBlob.size) + ' ';
+const badgeEl = document.createElement('div'); 
+badgeEl.className = 'stats-badge'; 
+badgeEl.textContent = 'Guardado ' + savedPercent + '%';
+tarjeta.append(imgEl, titleEl, sizeEl, badgeEl, document.createElement('br'), createDownloadButton(compressedUrl, outName, 'Descargar imagen')); 
+resultsContainer.appendChild(tarjeta); 
+}
+función asíncrona deepCompressArchive(file) { 
+const statusCard = document.createElement('div'); 
+statusCard.className = 'result-card'; 
+statusCard.innerHTML = ' ' +Nombre del archivo+ ' Escaneando y reduciendo imágenes internas...'; 
+resultsContainer.appendChild(statusCard);
+try { 
+const zip = await JSZip.loadAsync(file); 
+const quality = parseInt(qualityRange.value, 10) / 100; 
+const maxWidth = parseInt(maxWidthSelect.value, 10) || 1024; 
+let imagesOptimized = 0;
+const entries = Object.keys(zip.files); 
+for (const path of entries) { 
+const entry = zip.files[path]; 
+if (!entry.dir && /.(jpe?g|png|webp)$/i.test(path)) { 
+const origBlob = await entry.async('blob'); 
+const mime = /.png$/i.test(path) ? 'image/png' : 'image/jpeg'; 
+const shrunkBlob = await recompressImageBlob(origBlob, mime, quality, maxWidth); 
+if (shrunkBlob.size < origBlob.size) { 
+zip.file(path, shrunkBlob); 
+imagesOptimized++; 
+} 
+} 
+}
+const rebuiltBlob = await zip.generateAsync({ 
+type: 'blob', 
+compression: 'DEFLATE', 
+compressionOptions: { level: 9 } 
+});
+const outName = 'encogido-' +Nombre del archivo; 
+const outUrl = URL.createObjectURL(rebuiltBlob); 
+processedBlobs.push({ filename: outName, blob: rebuiltBlob }); 
+updateZipBar();
+const savedPercent = Math.max(0, Math.round(((file.size - rebuiltBlob.size) / file.size) * 100)); 
+statusCard.innerHTML = '';
+const titleEl = document.createElement('p'); 
+títuloEl.innerHTML = ' ' +Nombre del archivo+ ' ';
+const sizeEl = document.createElement('p'); 
+sizeEl.innerHTML = formatBytes(file.size) + ' → ' + formatBytes(rebuiltBlob.size) + ' ';
+const badgeEl = document.createElement('div'); 
+badgeEl.className = 'stats-badge'; 
+badgeEl.textContent = 'Guardado ' + savedPercent + '% (' + imagesOptimized + ' imágenes internas reducidas)';
+statusCard.append(titleEl, sizeEl, badgeEl, document.createElement('br'), createDownloadButton(outUrl, outName, 'Descargar archivo reducido')); 
+} catch (err) { 
+statusCard.remove(); 
+splitLargeFile(file); 
+} 
+}
+función asíncrona splitLargeFile(archivo) { 
+const chunkLimit = 1.9 * 1024 * 1024; 
+const totalParts = Math.max(1, Math.ceil(archivo.size / chunkLimit));
+const tarjeta = document.createElement('div'); 
+tarjeta.className = 'result-card';
+const titleEl = document.createElement('p'); 
+títuloEl.innerHTML = ' ' +Nombre del archivo+ ' (' + formatBytes(file.size) + ') ';
+const descEl = document.createElement('p'); 
+descEl.textContent = totalParts === 1 ? 'Empaquetado en un ZIP ligero de menos de 2 MB:' : 'Dividido en ' + totalParts + ' partes ZIP (<2 MB cada una) para portales estrictos:';
+const badgeEl = document.createElement('div'); 
+badgeEl.className = 'stats-badge'; 
+badgeEl.textContent = totalParts === 1 ? 'Under 2MB Ready' : totalParts + ' Safe Parts Ready';
+tarjeta.append(titleEl, descEl, badgeEl, document.createElement('br'));
+for (let i = 0; i < totalParts; i++) { 
+const start = i * chunkLimit; 
+const end = Math.min(start + chunkLimit, file.size); 
+const slice = file.slice(start, end); 
+const partName = totalParts === 1 ?Nombre del archivo+ '.zip' :Nombre del archivo+ '-Parte' + (i + 1) + 'de' + totalPartes + '.zip'; 
+let partBlob = slice;
+if (typeof JSZip !== 'undefined') { 
+const partZip = new JSZip(); 
+partZip.file(totalParts === 1 ?Nombre del archivo:Nombre del archivo+ '.part' + (i + 1), slice); 
+partBlob = await partZip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 9 } }); 
+}
+const partUrl = URL.createObjectURL(partBlob); 
+processedBlobs.push({ filename: partName, blob: partBlob }); 
+const label = totalParts === 1 ? 'Descargar .ZIP' : 'Parte ' + (i + 1) + ' (' + formatBytes(partBlob.size) + ')'; 
+card.appendChild(createDownloadButton(partUrl, partName, label)); 
+}
+actualizarZipBar(); 
+resultsContainer.appendChild(card); 
+}
+function updateZipBar() { 
+if (processedBlobs.length > 0) { 
+zipBar.style.display = 'flex'; 
+zipSummary.textContent = processedBlobs.length + ' archivo(s) optimizado(s) listo(s)'; 
+} 
+}
+function openModal(id) { 
+document.getElementById(id).style.display = 'flex'; 
+}
+function closeModal(id) { 
+document.getElementById(id).style.display = 'none'; 
+}
 
