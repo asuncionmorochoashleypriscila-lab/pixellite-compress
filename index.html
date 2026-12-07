@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PixelLite Compress - Ultra Image, Word, Excel, PDF &amp; ZIP Shrinker</title>
-  <meta name="description" content="Re-compress heavy images, Word (.docx), Excel (.xlsx), PDF, and ZIP files under 2MB in a single lightweight file.">
+  <title>PixelLite Compress - Compresor Inteligente de Imágenes, Word, Excel, PDF y ZIP</title>
+  <meta name="description" content="Re-comprime archivos pesados o ya comprimidos (.DOCX, .XLSX, .PDF y .ZIP) reduciendo su memoria interna en un solo archivo.">
   <link rel="stylesheet" href="style.css">
   <!-- Google tag (gtag.js) -->
   <script async src="https://googletagmanager.com"></script>
@@ -14,20 +14,16 @@
     gtag('js', new Date());
     gtag('config', 'G-F960TVFLVC');
   </script>
-  <!-- Librerías completas para abrir ZIP/Word/Excel y comprimir PDF -->
-  <script src="https://cloudflare.com"></script>
-  <script src="https://cloudflare.com"></script>
-  <script src="https://cloudflare.com"></script>
 </head>
 <body>
 
   <header class="navbar">
     <div class="container nav-content">
-      <div class="logo">PixelLite <span>Compress</span></div>
+      <div class="logo">PixelLite <span>Compress</span> <small id="proBadge" style="display:none; background:#10b981; color:#000; padding:2px 8px; border-radius:12px; font-size:12px; margin-left:6px; font-weight:bold;" data-i18n="proBadgeText">PRO ACTIVO</small></div>
       <div class="lang-box">
         <select id="languageSelector" aria-label="Select Language">
-          <option value="en">🌐 English</option>
           <option value="es" selected>🌐 Español</option>
+          <option value="en">🌐 English</option>
           <option value="pt">🌐 Português</option>
           <option value="fr">🌐 Français</option>
         </select>
@@ -56,25 +52,25 @@
         <div class="control-group">
           <label for="maxWidthSelect" data-i18n="resLabel">Resolución Máxima:</label>
           <select id="maxWidthSelect">
-            <option value="600" selected>600px (Modo Ultra &lt; 2MB)</option>
-            <option value="800">800px (Ligero &lt; 2MB)</option>
-            <option value="1024">1024px (Portal / Correo)</option>
-            <option value="1600">1600px (Web HD)</option>
+            <option value="600" selected data-i18n="resUltra">600px (Modo Ultra &lt; 2MB)</option>
+            <option value="800" data-i18n="resLight">800px (Ligero &lt; 2MB)</option>
+            <option value="1024" data-i18n="resPortal">1024px (Portal / Correo)</option>
+            <option value="1600" data-i18n="resHD">1600px (Web HD)</option>
           </select>
         </div>
 
         <div class="control-group">
           <label for="formatSelect" data-i18n="formatLabel">Formato de Salida:</label>
           <select id="formatSelect">
-            <option value="image/jpeg">JPG (Menor Peso)</option>
-            <option value="image/webp">WebP (Máxima Compresión)</option>
+            <option value="image/jpeg" data-i18n="fmtJpg">JPG (Menor Peso)</option>
+            <option value="image/webp" data-i18n="fmtWebp">WebP (Máxima Compresión)</option>
           </select>
         </div>
       </div>
 
-      <div class="drop-zone" id="dropZone" style="cursor: pointer;">
+      <div class="drop-zone" id="dropZone" style="cursor: pointer; user-select: none;">
         <h3 data-i18n="dropTitle">Arrastra o Haz Clic Aquí para Elegir Imágenes, Word, Excel, PDF o .ZIP</h3>
-        <p data-i18n="dropSub">Selecciona hasta <strong>5 archivos gratis</strong> — reduce la memoria interna en un solo archivo listo para subir</p>
+        <p id="limitText" data-i18n="dropSub">Selecciona hasta <strong>5 archivos gratis</strong> — reduce la memoria interna en un solo archivo listo para subir</p>
         <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.docx,.xlsx,.pdf,.zip" multiple style="display: none;">
       </div>
 
@@ -86,10 +82,13 @@
       <div id="resultsContainer" class="results-grid"></div>
     </section>
 
-    <section class="pro-box">
+    <section class="pro-box" id="proSection">
       <h2 data-i18n="proTitle">¿Necesitas Comprimir Lotes Ilimitados de +100MB sin Restricciones?</h2>
-      <p data-i18n="proDesc">Procesa más de 50 archivos a la vez, desbloquea ajustes extremos de &lt;2MB y elimina todos los límites para siempre.</p>
-      <a href="https://gumroad.com" target="_blank" id="proBtn" class="btn-pro" data-i18n="proBtn">Desbloquear Acceso Pro ($4.99 / De por vida)</a>
+      <p data-i18n="proDesc">Procesa más de 50 archivos a la vez, desbloquea ajustes extremos de &lt;2MB y elimina los límites durante 4 meses.</p>
+      <a href="https://gumroad.com" target="_blank" id="proBtn" class="btn-pro" data-i18n="proBtn">Desbloquear Acceso Pro ($4.99 / 4 Meses)</a>
+      <div style="margin-top: 14px;">
+        <button id="enterCodeBtn" type="button" data-i18n="enterCodeBtn" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.45); color: #fff; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px;">🔑 Ingresar Código Pro</button>
+      </div>
     </section>
 
     <div class="ad-banner">
@@ -99,7 +98,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>&copy; 2026 PixelLite Compress. All rights reserved. | 
+      <p>&copy; 2026 PixelLite Compress. <span data-i18n="rightsText">Todos los derechos reservados.</span> | 
         <a onclick="openModal('privacyModal')" data-i18n="privacyLink">Política de Privacidad</a> | 
         <a onclick="openModal('termsModal')" data-i18n="termsLink">Términos de Servicio</a>
       </p>
@@ -109,20 +108,20 @@
   <div id="privacyModal" class="modal">
     <div class="modal-content">
       <span class="close-modal" onclick="closeModal('privacyModal')">&times;</span>
-      <h3>Privacy Policy</h3>
-      <p>At PixelLite Compress, all file compression happens 100% locally inside your web browser. Your files are never uploaded to any external server.</p>
+      <h3 data-i18n="privacyTitle">Política de Privacidad</h3>
+      <p data-i18n="privacyBody">En PixelLite Compress, toda la compresión ocurre 100% localmente dentro de tu navegador web. Tus archivos nunca se suben ni se guardan en ningún servidor externo.</p>
     </div>
   </div>
 
   <div id="termsModal" class="modal">
     <div class="modal-content">
       <span class="close-modal" onclick="closeModal('termsModal')">&times;</span>
-      <h3>Terms of Service</h3>
-      <p>PixelLite Compress is provided as an online utility for optimizing images, Word, Excel, PDF, and ZIP archives.</p>
+      <h3 data-i18n="termsTitle">Términos de Servicio</h3>
+      <p data-i18n="termsBody">PixelLite Compress se proporciona como una utilidad en línea para optimizar imágenes, documentos Word, Excel, PDF y archivos ZIP.</p>
     </div>
   </div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
 
